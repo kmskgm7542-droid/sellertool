@@ -19,6 +19,8 @@ if exist data\anthropic.json (
   if defined NODE "%NODE%" extract_rules.mjs >> "%LOG%" 2>&1
 )
 python -u export_drive.py >> "%LOG%" 2>&1
+rem 멈춘 텔레그램 수집기(3시간 넘게 입력 대기) 정리 — 끝에 둔다: 멈춰 있던 일일 실행이 이어서 돌 때 이 실행과 브라우저 프로필이 겹치지 않게
+powershell -NoProfile -ExecutionPolicy Bypass -File unstick.ps1 >> "%LOG%" 2>&1
 echo [%date% %time%] vod_run 끝 >> "%LOG%"
 exit /b 0
 
