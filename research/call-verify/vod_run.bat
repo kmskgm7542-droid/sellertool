@@ -6,6 +6,8 @@ cd /d "%~dp0"
 if not exist data mkdir data
 set "LOG=data\vod.log"
 echo [%date% %time%] vod_run 시작 >> "%LOG%"
+rem 멈춘 텔레그램 수집기(3시간 넘게 입력 대기) 정리 — 멈춘 일일 실행이 다음 단계로 넘어가 끝나게 한다
+powershell -NoProfile -ExecutionPolicy Bypass -File unstick.ps1 >> "%LOG%" 2>&1
 rem 바탕화면 바로가기(텔레그램 채널 고르기 등) — 없을 때만 만든다
 powershell -NoProfile -ExecutionPolicy Bypass -File make_shortcuts.ps1 >> "%LOG%" 2>&1
 python -u yt_live.py >> "%LOG%" 2>&1
