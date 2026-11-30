@@ -262,6 +262,13 @@ def main():
         else:
             ok(f"관심종목: {len(act)}개 추적 · 후보 {len(wl.get('candidates', []))}건" + (f" · 코드 미확인 {', '.join(nocode[:3])}" if nocode else ""))
 
+    # 12) 텔레그램 채널 — 예약 실행 중 못 찾은 채널(이름 변경·방 나감). tg_collect.py --auto 가 남긴다.
+    tm = load(DATA / "tg_missing.json", {})
+    if tm.get("missing"):
+        warn("텔레그램 채널 못 찾음: " + ", ".join(tm["missing"]) + " — 이번 수집에서 빠짐. tg_collect.bat 을 직접 실행해 다시 고르세요")
+    elif tm.get("renamed"):
+        ok("텔레그램 채널: 이름 변경 자동 반영 — " + ", ".join(f"{a}→{b}" for a, b in tm["renamed"]))
+
     # 9) 검증 대상 수
     usable =sum(1 for r in ledger if r.get("ok") == "1")
     hist = st.setdefault("usable", {})
