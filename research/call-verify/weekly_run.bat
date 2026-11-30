@@ -15,7 +15,7 @@ if not defined NODE (
 )
 
 python -u yt_posts.py >> "%LOG%" 2>&1
-python -u tg_collect.py >> "%LOG%" 2>&1
+python -u tg_collect.py --auto < nul >> "%LOG%" 2>&1
 "%NODE%" run.mjs parse data\yt_result.json >> "%LOG%" 2>&1
 "%NODE%" run.mjs merge >> "%LOG%" 2>&1
 "%NODE%" live.mjs --once >> "%LOG%" 2>&1

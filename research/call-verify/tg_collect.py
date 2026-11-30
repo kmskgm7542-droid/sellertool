@@ -41,30 +41,73 @@ def save(p, obj):
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), "utf-8")
 
 
+# 예약 실행(daily_run·weekly_run)은 --auto 로 부른다 — 사람이 없으니 절대 입력을 기다리지 않는다.
+# (11/27 '0902 사생팬알림방'이 '11/03 사생팬알림방'으로 이름이 바뀌자 번호 입력을 기다리며 이틀 넘게 멈췄던 일)
+AUTO = "--auto" in sys.argv
+MISSING = DATA / "tg_missing.json"  # 못 찾은 채널 — health.py 가 경보로 올린다
+
+
 def ask(prompt):
+    if AUTO:
+        raise RuntimeError(f"예약 실행 중이라 입력을 받을 수 없습니다: {prompt.strip()} — tg_collect.bat 을 직접 실행하세요")
     return input(prompt).strip()
 
 
+def base_name(s):
+    """채널 이름 앞의 날짜·번호 표시를 뗀다: '0902 사생팬알림방'·'11/03 사생팬알림방' → '사생팬알림방'."""
+    import re
+    return re.sub(r"^[\s\d./\-_()\[\]]+", "", s or "").strip()
+
+
+def match_channels(dialogs, wanted, ids):
+    """wanted(이름 목록)를 dialogs 에서 찾는다. 1) 저장해 둔 채널 ID 2) 이름 포함 3) 앞 날짜를 뗀 이름이 같음.
+    돌려주는 값: (찾은 [(원래 이름, dialog)], 못 찾은 이름 목록)"""
+    found, missing = [], []
+    for w in wanted:
+        d = next((d for d in dialogs if ids.get(w) and d.id == ids[w]), None)
+        d = d or next((d for d in dialogs if w in (d.name or "")), None)
+        if not d and base_name(w):
+            d = next((d for d in dialogs if base_name(d.name) == base_name(w)), None)
+        if d:
+            found.append((w, d))
+        else:
+            missing.append(w)
+    return found, missing
+
+
 async def pick_channels(client, cfg):
-    """설정에 채널이 없으면 목록을 보여주고 번호로 고르게 한다."""
+    """설정한 채널을 찾는다. 설정이 없거나(처음) 못 찾으면, 직접 실행일 때만 목록을 보여주고 번호로 고르게 한다."""
     dialogs = [d for d in await client.get_dialogs() if d.is_channel or d.is_group]
     wanted = cfg.get("channels") or []
-    chosen = []
-    if wanted:
-        for d in dialogs:
-            if any(w in (d.name or "") for w in wanted):
-                chosen.append(d)
-        missing = [w for w in wanted if not any(w in (d.name or "") for d in chosen)]
+    ids = cfg.get("channel_ids") or {}
+    found, missing = match_channels(dialogs, wanted, ids)
+    renamed = [(w, d.name) for w, d in found if d.name != w]
+    for w, new in renamed:
+        print(f"ℹ 채널 이름이 바뀌었습니다: '{w}' → '{new}' (같은 방으로 보고 계속 수집)")
+    chosen = [d for _, d in found]
+    if renamed or any(ids.get(d.name) != d.id for d in chosen):
+        cfg["channels"] = [d.name for d in chosen] + missing
+        cfg["channel_ids"] = {**{k: v for k, v in ids.items() if k in missing}, **{d.name: d.id for d in chosen}}
+        save(CFG, cfg)
+    if AUTO:
+        save(MISSING, {"missing": missing, "renamed": renamed})
+        for w in missing:
+            print(f"⚠ '{w}' 채널을 찾지 못해 이번에는 건너뜁니다. tg_collect.bat 을 직접 실행해 다시 고르세요.")
+        if not wanted:
+            print("⚠ 수집할 채널 설정이 없습니다. tg_collect.bat 을 직접 실행해 고르세요.")
+        return chosen
+    if missing or not wanted:
         for w in missing:
             print(f"⚠ '{w}' 채널을 찾지 못했습니다. 아래 목록에서 다시 고르세요.")
-    if not chosen or len(chosen) < len(wanted):
         print("\n=== 참여 중인 채널/그룹 ===")
         for i, d in enumerate(dialogs, 1):
             print(f"{i:3d}. {d.name}")
         nums = ask("\n수집할 채널 번호를 쉼표로 입력 (예: 3,7): ")
-        chosen = [dialogs[int(n) - 1] for n in nums.split(",") if n.strip().isdigit()]
+        chosen = [dialogs[int(n) - 1] for n in nums.split(",") if n.strip().isdigit() and 0 < int(n) <= len(dialogs)]
         cfg["channels"] = [d.name for d in chosen]
+        cfg["channel_ids"] = {d.name: d.id for d in chosen}
         save(CFG, cfg)
+    save(MISSING, {"missing": [], "renamed": renamed})
     return chosen
 
 

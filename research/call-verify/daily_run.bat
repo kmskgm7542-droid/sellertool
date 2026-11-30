@@ -12,7 +12,7 @@ rem 1) 수집: 게시판·텔레그램·방송 자막·방송 타점(직접 기�
 rem 종목 목록(업비트 원화마켓·코스피·코스닥) 갱신 — 신규 상장 코인·종목이 목록에 없어 '종목코드 입력 필요'로 빠지던 문제. 실패하면 기존 목록 유지
 python -u markets.py >> "%LOG%" 2>&1
 python -u yt_posts.py >> "%LOG%" 2>&1
-python -u tg_collect.py >> "%LOG%" 2>&1
+python -u tg_collect.py --auto < nul >> "%LOG%" 2>&1
 python -u yt_live.py >> "%LOG%" 2>&1
 rem 봇에 밀린 메시지(별칭 등록·취소·직접 기록)를 먼저 처리해 그날 자막 추출에 바로 반영
 if defined NODE "%NODE%" live.mjs --once >> "%LOG%" 2>&1
