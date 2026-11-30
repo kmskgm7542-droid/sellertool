@@ -44,6 +44,7 @@ def save(p, obj):
 # 예약 실행(daily_run·weekly_run)은 --auto 로 부른다 — 사람이 없으니 절대 입력을 기다리지 않는다.
 # (11/27 '0902 사생팬알림방'이 '11/03 사생팬알림방'으로 이름이 바뀌자 번호 입력을 기다리며 이틀 넘게 멈췄던 일)
 AUTO = "--auto" in sys.argv
+PICK = "--pick" in sys.argv and not AUTO  # tg_pick.bat — 설정과 상관없이 목록을 보여주고 다시 고른다(채널 추가·변경)
 MISSING = DATA / "tg_missing.json"  # 못 찾은 채널 — health.py 가 경보로 올린다
 
 
@@ -96,12 +97,16 @@ async def pick_channels(client, cfg):
         if not wanted:
             print("⚠ 수집할 채널 설정이 없습니다. tg_collect.bat 을 직접 실행해 고르세요.")
         return chosen
-    if missing or not wanted:
+    if PICK or missing or not wanted:
         for w in missing:
             print(f"⚠ '{w}' 채널을 찾지 못했습니다. 아래 목록에서 다시 고르세요.")
-        print("\n=== 참여 중인 채널/그룹 ===")
+        now_ids = {d.id for d in chosen}
+        print("\n=== 참여 중인 채널/그룹 (★ = 지금 수집 중) ===")
         for i, d in enumerate(dialogs, 1):
-            print(f"{i:3d}. {d.name}")
+            print(f"{i:3d}. {'★' if d.id in now_ids else ' '} {d.name}")
+        if PICK:
+            print("\n지금 수집 중인 채널도 계속 받으려면 그 번호까지 함께 적으세요.")
+            print("새로 넣는 채널은 지금부터 올라오는 글만 받습니다(지난 글 전체는 받지 않음).")
         nums = ask("\n수집할 채널 번호를 쉼표로 입력 (예: 3,7): ")
         chosen = [dialogs[int(n) - 1] for n in nums.split(",") if n.strip().isdigit() and 0 < int(n) <= len(dialogs)]
         cfg["channels"] = [d.name for d in chosen]
@@ -139,10 +144,19 @@ async def main():
     me = await client.get_me()
     print(f"로그인: {me.first_name or ''} ({me.phone})")
 
+    had_ids = set((cfg.get("channel_ids") or {}).values())
     channels = await pick_channels(client, cfg)
     state = load(STATE, {})
     if not state.get("v2"):  # 사진·링크 알림도 받도록 바뀐 뒤 첫 실행이면 처음부터 다시 받는다
         state = {"v2": True}
+    if PICK:
+        # 다시 고르기로 새로 넣은 채널은 지금 시점부터만 받는다(채널 지난 글 전량 다운로드 금지 원칙)
+        for ch in channels:
+            last = getattr(getattr(ch, "message", None), "id", 0) or 0
+            if ch.id not in had_ids and str(ch.id) not in state and last:
+                state[str(ch.id)] = last
+                print(f"＋ 새 채널 '{ch.name}': 지금부터 올라오는 글만 수집합니다.")
+        save(STATE, state)
     existing = load(OUT, {"messages": []})
     by_key = {(m.get("channel"), m["id"]): m for m in existing["messages"]}
 
