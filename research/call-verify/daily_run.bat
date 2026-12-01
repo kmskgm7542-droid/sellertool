@@ -40,6 +40,11 @@ if not defined NODE (
 )
 "%NODE%" run.mjs parse data\yt_result.json >> "%LOG%" 2>&1
 "%NODE%" run.mjs merge >> "%LOG%" 2>&1
+rem 추가한 텔레그램 채널(tg_pick — 예: 스윙관점방)의 글 콜 → 장부. 사생팬·정보 알림 채널은 제외
+if exist data\result.json (
+  "%NODE%" run.mjs parse data\result.json --tg >> "%LOG%" 2>&1
+  "%NODE%" run.mjs merge >> "%LOG%" 2>&1
+)
 if exist data\live_calls.json (
   "%NODE%" run.mjs parse data\live_calls.json >> "%LOG%" 2>&1
   "%NODE%" run.mjs merge >> "%LOG%" 2>&1
