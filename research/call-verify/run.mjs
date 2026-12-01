@@ -59,14 +59,18 @@ function readCsv(file) {
 const kst = (sec) => new Date((sec + 9 * HOUR) * 1000).toISOString().replace('T', ' ').slice(0, 16);
 
 // ── 입력 읽기: 텔레그램 JSON 또는 텍스트 ──
-function loadMessages(file) {
+// 텔레그램 채널 글(tg_collect 의 result.json, --tg): 글 번호는 채널마다 따로라 채널 이름을 id 에 넣는다.
+// 채널 이름 앞의 날짜("11/03 ")는 바뀌므로 뗀다. 사생팬 알림방(사진 공지)·정보 알림 채널(유튜브 글 알림)은 따로 처리하므로 뺀다.
+export const TG_SKIP = /사생팬|정보\s*알림/;
+export const tgKey = (ch) => String(ch || '').replace(/^[\s\d./\-_()[\]]+/, '').replace(/\s+/g, '');
+function loadMessages(file, tg = false) {
   const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
   if (file.endsWith('.json')) {
     const j = JSON.parse(raw);
     return (j.messages || [])
-      .filter((m) => m.type === 'message')
+      .filter((m) => m.type === 'message' && (!tg || (m.channel && !TG_SKIP.test(m.channel))))
       .map((m) => ({
-        id: m.post_id ? `yt${m.id}` : `tg${m.id}`,
+        id: tg ? `tc-${tgKey(m.channel)}-${m.id}` : m.post_id ? `yt${m.id}` : `tg${m.id}`,
         channel: m.channel ?? j.name ?? '',
         precision: m.date_precision ?? '',
         name: m.name ?? null, // 방송 직접 기록(live.mjs)은 종목명을 첫 단어로 확정해 보낸다
@@ -84,9 +88,9 @@ function loadMessages(file) {
   });
 }
 
-async function cmdParse(file) {
+async function cmdParse(file, tg = false) {
   fs.mkdirSync(DATA, { recursive: true });
-  const msgs = loadMessages(file).filter((m) => /(매수|진입|현재가)/.test(m.text) && /(손절|컷|스탑)/.test(m.text));
+  const msgs = loadMessages(file, tg).filter((m) => /(매수|진입|현재가)/.test(m.text) && /(손절|컷|스탑)/.test(m.text));
   // 종목 목록: markets.bat 이 받아둔 파일 우선, 없으면 업비트 API 시도
   const upbit = new Map();
   const krx = new Map();
@@ -465,7 +469,7 @@ function renderSummary(usable, perCall, excluded) {
 }
 
 const [cmd, arg] = process.argv.slice(2);
-if (cmd === 'parse' && arg) await cmdParse(arg);
+if (cmd === 'parse' && arg) await cmdParse(arg, process.argv.includes('--tg'));
 else if (cmd === 'merge') cmdMerge();
 else if (cmd === 'fetch') await cmdFetch();
 else if (cmd === 'sim') cmdSim();

@@ -1,7 +1,7 @@
 // 텔레그램 추천 콜 추적 알림(대표 요청 2026-12-01) — 장부(data/ledger.csv)의 텔레그램 쪽 콜(사생팬 알림방·
 // 정보 알림 채널로 오는 유튜브 게시판 글)을 관심종목 장부에 '콜' 등급으로 자동으로 올려, watch.mjs 가 10분마다
 // 매수가·손절가·목표가 도달을 텔레그램으로 알린다.
-//   · 대상: ok=1(종목·손절·목표가 확정)이고 기간이 남은 콜. 게시 후 30일 넘은 콜은 올리지 않는다.
+//   · 대상: 방송 기록이 아닌 채널(사생팬·게시판·추가한 텔레그램 채널)의 ok=1(종목·손절·목표가 확정)이고 기간이 남은 콜. 게시 후 30일 넘은 콜은 올리지 않는다.
 //   · 한 콜 = 한 항목(call_id). 같은 종목의 관심 항목과 섞지 않는다.
 //   · 끝: 손절 이탈 / 마지막 목표 도달 / 기간 만료 → 알림 뒤 추적 종료(status closed).
 //   콜 원문·가격은 PC data/ 에만 있다. 이 파일은 규칙만 담는다.
@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DATA } from './watchlist.mjs';
 
-export const TRACK_CHANNELS = new Set(['사생팬(사진)', '유튜브 게시판', '유튜브(일단위)']);
+// 텔레그램 쪽 채널: 방송 기록('방송(…)')이 아닌 모든 채널 — 사생팬·유튜브 게시판과, tg_pick 으로 추가한 텔레그램 채널(예: 스윙관점방)
+export const isTrackChannel = (ch) => Boolean(ch) && !/^방송/.test(ch);
 const MAX_AGE_DAYS = 30;
 
 export function readCsv(file) {
@@ -39,7 +40,7 @@ const num = (v) => (v === '' || v == null ? null : Number(v));
 
 // 장부 행 → 추적 항목(대상이 아니면 null)
 export function callItem(r, nowSec = Date.now() / 1000) {
-  if (r.ok !== '1' || !TRACK_CHANNELS.has(r.channel) || !r.market || !r.symbol) return null;
+  if (r.ok !== '1' || !isTrackChannel(r.channel) || !r.market || !r.symbol) return null;
   const t = Number(r.t_post_unix);
   const days = Number(r.horizon_days) || 14;
   const sl = num(r.sl);
