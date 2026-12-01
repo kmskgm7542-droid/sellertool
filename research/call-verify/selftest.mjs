@@ -1,7 +1,7 @@
 // 자체 검증 — 가상의 종목명·가격으로 파서와 시뮬레이터 규칙을 확인한다(실제 콜 원문 사용 금지).
 //   node selftest.mjs
 import { RULES, COSTS, CRITERIA } from './config.mjs';
-import { parseCall, simulate, stats, HOUR, normalizePrices } from './lib.mjs';
+import { parseCall, parseCalls, simulate, stats, HOUR, normalizePrices } from './lib.mjs';
 
 let fail = 0;
 const ok = (cond, msg) => {
@@ -288,6 +288,38 @@ const N = 24 * 20;
   const { allowed } = await import('./inbox.mjs');
   ok(allowed('가나코인 118 매수 손절 113 목표 153 7일 @11/20 11:26') && allowed('취소 가나코인') && allowed('관심 가나전자 대기 매수 1000') && allowed('별칭 가나=가나다'), '수신함: 콜·취소·관심·별칭 허용');
   ok(!allowed('rm -rf') && !allowed('아무 말'), '수신함: 그 밖의 줄은 건너뜀');
+}
+
+{
+  // 12/1 규칙 보완: "현재가 N 1차매수 … 2차매수"는 한 콜(진입 1차 가격), 방송 "A부터 B까지 모아가면"·"LG 전자" 띄어쓰기(가상 종목)
+  const c = parseCalls('가나로보틱스 현재가 6750 1차매수 6300아래 2차매수 6150 일봉종가 컷잡고 단기는 7800원 2~3주 8800원 이상 보세요', RULES);
+  ok(c.length === 1 && c[0].ok && c[0].name === '가나로보틱스' && c[0].entry === 6750 && c[0].sl === 6150 && c[0].tps[0].price === 7800, '게시판: 1차매수·2차매수는 한 콜(진입 1차 가격)');
+  const { buildNameRegex, extractFromSegments, normalizeSpeech } = await import('./extract_rules.mjs');
+  ok(/143000원? ~ 14만 원? ?매수|143000원 ~ 14만 원 매수/.test(normalizeSpeech('143000원부터 한 14만 원까지 조금 모아가면')), '자막: "A부터 B까지 모아가면" → 범위 매수');
+  const re = buildNameRegex({ AB전자: '000001' }, {});
+  const seg = (t, text) => ({ t, text });
+  const r = extractFromSegments([seg(0, 'AB 전자가 차트가 좋아 보입니다 19만 원 정도 목표'), seg(5, '14만3,000원부터 14만 원까지 조금 모아가면 어떨까'), seg(10, '손절은 13만5,700원을 이탈하면 손절')], re, RULES);
+  ok(r.length === 1 && r[0].name === 'AB전자' && /143000원 매수/.test(r[0].line) && /손절 135700원/.test(r[0].line) && /목표 190000원/.test(r[0].line), '자막: 띄어 쓴 영문 종목명·앞서 말한 목표·모아가면 매수');
+}
+
+{
+  // 텔레그램 콜 추적: 장부 콜 → '콜' 항목, 매수 도달 → 체결, 손절 → 종료, 기간 지나면 만료
+  const { callItem, syncCalls, advanceCall } = await import('./call_track.mjs');
+  const { evaluate } = await import('./watchlist.mjs');
+  const now = 1796000000;
+  const row = { id: 'x1', ok: '1', channel: '유튜브 게시판', market: 'KRX', symbol: '1234', name: '가나', t_post_unix: String(now - 86400), t_post_kst: '', horizon_days: '7', entry_mode: 'PRICE', entry: '100', sl: '90', tp1: '120', tp2: '140', tp3: '' };
+  const w = { items: [], candidates: [] };
+  const s1 = syncCalls(w, [row, { ...row, id: 'x2', channel: '방송(자동추출)' }, { ...row, id: 'x3', ok: '0' }], now);
+  const it = w.items[0];
+  ok(s1.added.length === 1 && it.tier === '콜' && it.symbol === '001234' && it.buy[0] === 100 && it.stop[0] === 90 && it.targets.join() === '120,140' && !it.filled, '콜 추적: 텔레그램 쪽 확정 콜만 등록(방송·미확정 제외)');
+  ok(syncCalls(w, [row], now).added.length === 0, '콜 추적: 같은 콜은 한 번만');
+  advanceCall(it, evaluate(it, 99));
+  ok(it.filled && it.status === 'active', '콜 추적: 매수가 도달 → 체결');
+  ok(advanceCall(it, evaluate(it, 89)) === '손절' && it.status === 'closed', '콜 추적: 손절가 이탈 → 종료');
+  const w2 = { items: [], candidates: [] };
+  syncCalls(w2, [row], now);
+  ok(syncCalls(w2, [], now + 8 * 86400).expired.length === 1 && w2.items[0].status === 'closed', '콜 추적: 기간 지나면 만료');
+  ok(callItem({ ...row, t_post_unix: String(now - 40 * 86400), horizon_days: '60' }, now) === null, '콜 추적: 30일 넘은 콜은 올리지 않음');
 }
 
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');

@@ -79,7 +79,8 @@ export function parseStopBasis(text) {
 const NOT_PRICE = String.raw`(?!\s*(?:%|퍼|배|번|개|명|일(?!봉)|주(?!봉)|개월|달|월|년|시간|분|봉|선|이평|파|차|층|k|K|불|달러|\$))`;
 const P = NUM + String.raw`\s*(억|만|천)?\s*원?` + NOT_PRICE; // 가격 하나: [숫자, 단위]
 // "매수유효" "매수가 안오면" "매수 유지" 는 진입 지시가 아니다
-const ENTRY_WORD = String.raw`(?:분할\s*)?(?:매수|진입|롱)(?!\s*(?:유효|가\s*안|유지|하지\s*마|금지))`;
+// "6750 1차매수 6300아래 2차매수"처럼 차수를 붙인 분할 매수도 진입이다(11/30 게시판 HT로보틱스 글)
+const ENTRY_WORD = String.raw`(?:[1-9]\s*차\s*)?(?:분할\s*)?(?:매수|진입|롱)(?!\s*(?:유효|가\s*안|유지|하지\s*마|금지))`;
 // 진입 앵커: "174매수" "16~15매수자리" "1850이하 매수진입" "185부근 매수" "현재가 매수"
 const ENTRY_RE = new RegExp(
   String.raw`(?:` + P + String.raw`(?:\s*~\s*` + P + String.raw`)?\s*(?:이하|이상|부근|근처|대|정도|까지|위|아래)?\s*(?:에서|에|부터)?\s*` + ENTRY_WORD +
@@ -158,7 +159,8 @@ function finishCall(seg, entryMode, entry, entryRange, name, rules, whole, pre =
 // 한 글에 여러 종목의 콜이 있을 수 있다 → "매수" 앵커마다 하나의 콜로 자른다
 export function parseCalls(text, rules) {
   const src = normalizePrices(text).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
-  const anchors = [...src.matchAll(ENTRY_RE)];
+  // 2차·3차 매수 앵커는 새 콜이 아니라 앞 콜의 추가 매수 → 앞 콜 구간에 붙인다(진입은 1차 가격)
+  const anchors = [...src.matchAll(ENTRY_RE)].filter((a, k) => k === 0 || !/[2-9]\s*차\s*(?:분할\s*)?(?:매수|진입)/.test(a[0]));
   if (!anchors.length) {
     const c = finishCall(src, null, null, false, (src.match(/#([^\s#]+)/) || [])[1] ?? null, rules, src);
     c.flags.unshift('진입 정보 없음');

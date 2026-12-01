@@ -31,8 +31,16 @@ export function makeLookup() {
   const alias = { 비트: '비트코인', 비코: '비트코인', 이더: '이더리움', 도지: '도지코인', 솔: '솔라나', 하이닉스: 'SK하이닉스', 삼전: '삼성전자', 현차: '현대차' };
   for (const k of Object.keys(upbit)) { const m = k.match(/^(.+?)\((.+)\)$/); if (m) { alias[m[1]] = k; alias[m[2]] = k; } }
   Object.assign(alias, loadUserAliases()); // 대표가 봇으로 등록한 별칭(data/aliases.json)이 우선
+  // 공식 이름 찾기: 별칭 → "LG 전자"처럼 영문 뒤 띄어쓰기 붙이기 → 영문 대소문자 무시("ht로보틱스" → HT로보틱스)
+  const squeeze = (s) => String(s).replace(/([A-Za-z0-9&])\s+(?=[가-힣])/g, '$1');
+  const official = (raw) => {
+    const n = alias[raw] ?? alias[squeeze(raw)] ?? squeeze(raw);
+    if (upbit[n] || krx[n] || !/[a-z]/i.test(n)) return n;
+    const same = (k) => k.toUpperCase() === n.toUpperCase();
+    return Object.keys(upbit).find(same) ?? Object.keys(krx).find(same) ?? n;
+  };
   const fn = (raw) => {
-    const name = alias[raw] ?? raw;
+    const name = official(raw);
     if (!name) return null;
     if (/^\d[0-9A-Z]{5}$/.test(name)) return ['KRX', name]; // 2024년 이후 신규 상장은 영문 섞인 코드(예: 0126Z0)
     if (upbit[name]) return ['UPBIT', upbit[name]];
@@ -44,7 +52,7 @@ export function makeLookup() {
     if (kr.length === 1) return ['KRX', krx[kr[0]]];
     return null;
   };
-  fn.canonical = (raw) => alias[raw] ?? raw; // 별칭이면 공식 이름으로
+  fn.canonical = official; // 별칭·띄어쓰기·대소문자 차이면 공식 이름으로
   return fn;
 }
 
