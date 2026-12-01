@@ -78,7 +78,8 @@ def match_channels(dialogs, wanted, ids):
 
 async def pick_channels(client, cfg):
     """설정한 채널을 찾는다. 설정이 없거나(처음) 못 찾으면, 직접 실행일 때만 목록을 보여주고 번호로 고르게 한다."""
-    dialogs = [d for d in await client.get_dialogs() if d.is_channel or d.is_group]
+    # 이름순으로 정렬 — 텔레그램 기본 순서(최근 대화순)는 실행할 때마다 바뀌어 번호가 달라진다(12/1: 5번을 골랐는데 다른 방이 들어감)
+    dialogs = sorted((d for d in await client.get_dialogs() if d.is_channel or d.is_group), key=lambda d: base_name(d.name) or (d.name or ""))
     wanted = cfg.get("channels") or []
     ids = cfg.get("channel_ids") or {}
     found, missing = match_channels(dialogs, wanted, ids)
@@ -109,6 +110,7 @@ async def pick_channels(client, cfg):
             print("새로 넣는 채널은 지금부터 올라오는 글만 받습니다(지난 글 전체는 받지 않음).")
         nums = ask("\n수집할 채널 번호를 쉼표로 입력 (예: 3,7): ")
         chosen = [dialogs[int(n) - 1] for n in nums.split(",") if n.strip().isdigit() and 0 < int(n) <= len(dialogs)]
+        print("\n✅ 선택한 채널: " + ", ".join(d.name for d in chosen) + "\n   (이름이 맞는지 확인하세요. 틀렸으면 이 창을 닫고 다시 실행)")
         cfg["channels"] = [d.name for d in chosen]
         cfg["channel_ids"] = {d.name: d.id for d in chosen}
         save(CFG, cfg)
