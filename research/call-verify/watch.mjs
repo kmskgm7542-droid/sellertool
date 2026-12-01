@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA, describe, evaluate, fmt, loadWatch, newAlerts, saveWatch } from './watchlist.mjs';
 import { history, hitProb, loadForecasts, probText, scoreText } from './forecast.mjs';
+import { advanceCall, loadLedger, syncCalls } from './call_track.mjs';
 
 const STATE = path.join(DATA, 'watch_state.json');
 const LOG = path.join(DATA, 'watch.log');
@@ -119,13 +120,24 @@ async function main() {
     try { const { runBot } = await import('./live.mjs'); await runBot(0); } catch (e) { log(`봇 처리 실패: ${e.message}`); }
   }
   const w = loadWatch();
+  // 텔레그램 추천 콜(장부) → '콜' 항목으로 자동 추적(새 콜 등록·기간 만료 정리). 알림은 아래 가격 확인에서.
+  if (!summary) {
+    const { added, expired } = syncCalls(w, loadLedger());
+    if (added.length || expired.length) {
+      if (!dry) saveWatch(w);
+      const lines = [...added.map((x) => `📌 추적 시작 ${describe(x)} (${x.note})`), ...expired.map((x) => `⏹ 추적 종료 ${x.name} — 기간 만료`)];
+      log(`콜 추적: 새 ${added.length} · 만료 ${expired.length}`);
+      if (!dry) await send(`📡 텔레그램 콜 추적\n${lines.join('\n')}\n※ 매수가·손절가·목표가에 오면 알려 드립니다. 기록 알림이며 매수 신호 아님.`).catch((e) => log(`콜 추적 알림 실패: ${e.message}`));
+      else console.log(lines.join('\n'));
+    }
+  }
   const active = w.items.filter((x) => x.status !== 'closed' && x.market && x.symbol);
   if (!active.length) { console.log('관심종목 없음'); return; }
 
   if (summary) {
     const px = await fetchPrices(active);
     const rows = [];
-    for (const t of ['장투', '대기', '관심']) {
+    for (const t of ['장투', '대기', '관심', '콜']) {
       const g = active.filter((x) => x.tier === t);
       if (!g.length) continue;
       rows.push(`[${t}]`);
@@ -161,8 +173,12 @@ async function main() {
     if (!(p > 0)) continue;
     it.last_price = p;
     it.last_checked = new Date().toISOString();
-    const fresh = newAlerts(state, `${it.market}:${it.symbol}`, evaluate(it, p), k.date);
-    for (const c of fresh) alerts.push(`${c.icon} ${it.name} [${it.tier}] ${c.text} — 현재 ${fmt(p)}\n   ${describe(it).replace(`${it.name} [${it.tier}] `, '')}`);
+    const conds = evaluate(it, p);
+    // 콜 항목은 콜마다 따로(같은 종목의 관심 항목과 알림 상태가 섞이지 않게)
+    const fresh = newAlerts(state, it.call_id ? `call:${it.call_id}` : `${it.market}:${it.symbol}`, conds, k.date);
+    for (const c of fresh) alerts.push(`${c.icon} ${it.name} [${it.tier}] ${c.text} — 현재 ${fmt(p)}\n   ${describe(it).replace(`${it.name} [${it.tier}] `, '')}${it.note ? `\n   (${it.note})` : ''}`);
+    const why = advanceCall(it, conds);
+    if (why) alerts.push(`⏹ ${it.name} [콜] 추적 종료 — ${why}`);
   }
   log(`확인 ${todo.length}종목(주식 ${todo.filter((x) => x.market === 'KRX').length}·코인 ${todo.filter((x) => x.market === 'UPBIT').length}) · 새 알림 ${alerts.length}건`);
   if (dry) { console.log(alerts.join('\n') || '(새 알림 없음)'); return; }
