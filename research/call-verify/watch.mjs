@@ -163,7 +163,7 @@ async function main() {
 
   const state = readJson(STATE, {});
   const coinDue = !state.lastCoin || Date.now() - state.lastCoin >= 50 * 60000;
-  const todo = active.filter((x) => (x.market === 'KRX' ? krxOpen(k) : coinDue));
+  const todo = active.filter((x) => (x.market === 'KRX' ? krxOpen(k) : coinDue || !x.last_checked)); // 막 올라온 코인 콜은 50분 기다리지 않고 바로 확인
   if (!todo.length) { console.log(`확인할 종목 없음(장 시간 아님${coinDue ? '' : ', 코인은 50분 간격'})`); return; }
   const px = await fetchPrices(todo);
   if (todo.some((x) => x.market === 'UPBIT')) state.lastCoin = Date.now();
