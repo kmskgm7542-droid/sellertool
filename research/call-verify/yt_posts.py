@@ -13,6 +13,7 @@
 """
 import asyncio
 import json
+import os
 import re
 import sys
 import time
@@ -116,7 +117,7 @@ async def main():
     async with async_playwright() as pw:
         async def open_page():
             ctx = await pw.chromium.launch_persistent_context(
-                str(PROFILE), headless=False, locale="ko-KR", viewport={"width": 1200, "height": 900},
+                str(PROFILE), headless=os.environ.get("CV_HEADLESS") == "1", locale="ko-KR", viewport={"width": 1200, "height": 900},
                 args=["--disable-blink-features=AutomationControlled"],
             )
             page = ctx.pages[0] if ctx.pages else await ctx.new_page()

@@ -1,0 +1,132 @@
+"""
+텔레그램 콜 수시 반영(대표 요청 2026-12-01 "시간 관계없이 확인하고 적용") — 관심종목 확인(watch_run.bat, 10분마다) 앞에서 돈다.
+  1) 텔레그램 채널 새 글 받기(tg_collect.py --auto, 20분 간격)
+  2) '정보 알림 채널'에 새 알림이 왔으면 유튜브 게시판도 받기(yt_posts.py, 창 없이)
+  3) 새 글이 있으면 장부 갱신(run.mjs parse … --tg / parse yt_result.json → merge)
+  → 이어서 watch.mjs 가 새 콜을 '콜' 항목으로 올리고(📌 추적 시작) 매수·손절·목표 도달을 알린다.
+  다른 예약 실행과 겹치는 시간(18:05~18:50 업데이트·방송 자막, 14:35~17:00 방송 대기, 21:20~22:50 일일·주간)은 건너뛴다.
+  data/ 는 PC 에만 있다(콜 원문 레포에 안 올림).
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+STATE = DATA / "tg_fast_state.json"
+LOCK = DATA / "tg_fast.lock"
+LOG = DATA / "tg_fast.log"
+EVERY_MIN = 20
+KST = timezone(timedelta(hours=9))
+
+
+def busy(now):
+    hm = now.hour * 60 + now.minute
+    wd = now.weekday() < 5
+    if 18 * 60 + 5 <= hm <= 18 * 60 + 50:  # 18:10 자동 업데이트(코드 교체)·18:30 방송 자막
+        return True
+    if wd and 14 * 60 + 35 <= hm <= 17 * 60:  # 방송 대기(텔레그램 봇·브라우저)
+        return True
+    if 21 * 60 + 20 <= hm <= 22 * 60 + 50:  # 21:30 일일·일요일 22:00 주간
+        return True
+    return False
+
+
+def log(s):
+    line = f"[{datetime.now(KST):%m-%d %H:%M}] {s}"
+    print(line)
+    try:
+        old = LOG.read_text("utf-8").splitlines()[-300:] if LOG.exists() else []
+        LOG.write_text("\n".join(old + [line]) + "\n", "utf-8")
+    except Exception:
+        pass
+
+
+def counts():
+    """result.json 의 채널별 글 수"""
+    try:
+        msgs = json.loads((DATA / "result.json").read_text("utf-8")).get("messages", [])
+    except Exception:
+        return {}
+    out = {}
+    for m in msgs:
+        out[m.get("channel", "")] = out.get(m.get("channel", ""), 0) + 1
+    return out
+
+
+def node():
+    for c in (shutil.which("node"), os.path.expandvars(r"%ProgramFiles%\nodejs\node.exe"), os.path.expandvars(r"%LocalAppData%\Programs\nodejs\node.exe")):
+        if c and Path(c).exists():
+            return c
+    return None
+
+
+def run(args, timeout, env=None):
+    try:
+        r = subprocess.run(args, cwd=HERE, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=env)
+        tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
+        return r.returncode, " / ".join(t.strip() for t in tail)[:200]
+    except subprocess.TimeoutExpired:
+        return -1, f"시간 초과({timeout}초)"
+
+
+def main():
+    DATA.mkdir(exist_ok=True)
+    now = datetime.now(KST)
+    if busy(now) or "--force" not in sys.argv and not (DATA / "tg_config.json").exists():
+        return
+    st = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
+    if "--force" not in sys.argv and time.time() - st.get("last", 0) < EVERY_MIN * 60 - 30:
+        return
+    if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 30 * 60:  # 앞 실행이 아직 도는 중
+        return
+    LOCK.write_text(str(os.getpid()))
+    try:
+        st["last"] = time.time()
+        STATE.write_text(json.dumps(st), "utf-8")
+        before = counts()
+        rc, msg = run([sys.executable, "-u", "tg_collect.py", "--auto"], 300)
+        after = counts()
+        new = {ch: n - before.get(ch, 0) for ch, n in after.items() if n > before.get(ch, 0)}
+        if rc != 0:
+            log(f"텔레그램 수집 실패: {msg}")
+        if not new:
+            return
+        log("텔레그램 새 글: " + ", ".join(f"{ch} {n}건" for ch, n in new.items()))
+        nd = node()
+        if not nd:
+            log("Node.js 없음 — 장부 갱신은 21:30 일일 실행에서")
+            return
+        steps = []
+        if any(ch and "사생팬" not in ch and "정보" not in ch for ch in new):
+            steps.append([nd, "run.mjs", "parse", "data/result.json", "--tg"])
+        if any("정보" in ch for ch in new):  # 유튜브 게시판 새 글 알림 → 게시판 받기(창 없이)
+            env = dict(os.environ, CV_HEADLESS="1")
+            rc, msg = run([sys.executable, "-u", "yt_posts.py"], 600, env)
+            log(f"유튜브 게시판: {msg}" if rc == 0 else f"유튜브 게시판 실패(21:30 일일 실행에서 다시): {msg}")
+            if rc == 0:
+                steps.append([nd, "run.mjs", "parse", "data/yt_result.json"])
+        for s in steps:
+            rc, msg = run(s, 120)
+            if rc != 0:
+                log(f"장부 해석 실패: {msg}")
+                continue
+            rc, msg = run([nd, "run.mjs", "merge"], 120)
+            log(f"장부: {msg}")
+    finally:
+        try:
+            LOCK.unlink()
+        except Exception:
+            pass
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # 수시 반영이 실패해도 가격 확인은 계속
+        log(f"✖ {type(exc).__name__}: {exc}")

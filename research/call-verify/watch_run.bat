@@ -6,6 +6,10 @@ cd /d "%~dp0"
 if not exist data mkdir data
 call :find_node
 if not defined NODE exit /b 1
+rem 텔레그램 콜 수시 반영(20분 간격·다른 예약 실행 시간은 건너뜀): 새 글 받기 → 장부 갱신 → 아래 watch.mjs 가 추적 등록·알림
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+python -u tg_fast.py > data\tg_fast_last.log 2>&1
 "%NODE%" watch.mjs > data\watch_last.log 2>&1
 exit /b 0
 
