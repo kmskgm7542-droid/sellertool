@@ -322,5 +322,12 @@ const N = 24 * 20;
   ok(callItem({ ...row, t_post_unix: String(now - 40 * 86400), horizon_days: '60' }, now) === null, '콜 추적: 30일 넘은 콜은 올리지 않음');
 }
 
+{
+  // 12/2: "N원 분할매수"('분할'을 시간 '분'으로 오인하던 문제)·띄어 쓴 가격 두 개는 범위(가상 종목)
+  const c = parseCalls('가나 7700원 6900원 분할매수해볼자리 6600원 일봉종가이탈컷잡고 목표 9000원', RULES)[0];
+  ok(c.ok && c.entry === 7700 && c.sl === 6600 && c.tps[0].price === 9000, '게시판: "7700원 6900원 분할매수" → 범위 진입(위쪽)');
+  ok(parseCalls('가나 6900원 분할매수 6600 손절 목표 9000', RULES)[0].entry === 6900, '게시판: "N원 분할매수" 진입');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);
