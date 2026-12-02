@@ -329,5 +329,11 @@ const N = 24 * 20;
   ok(parseCalls('가나 6900원 분할매수 6600 손절 목표 9000', RULES)[0].entry === 6900, '게시판: "N원 분할매수" 진입');
 }
 
+{
+  const { evaluate } = await import('./watchlist.mjs');
+  const it = { name: '가나', targets: [14000] };
+  ok(evaluate(it, 13400).some((c) => c.key === 'near-tp:14000') && !evaluate(it, 13200).length && evaluate(it, 14000).some((c) => c.key === 'tp:14000') && !evaluate(it, 14000).some((c) => c.key === 'near-tp:14000'), '관심종목: 목표가 5% 이내 접근 알림 · 도달하면 도달 알림만');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);
