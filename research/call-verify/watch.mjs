@@ -1,6 +1,6 @@
 // 관심종목 가격 확인·알림 — 예약작업 CallVerifyWatch 가 10분마다 실행(watch_hidden.vbs → watch_run.bat, 창 없이).
-//   국내주식: 평일 09:00~15:40 에만 확인(네이버 현재가). 코인: 50분마다(업비트 현재가).
-//   알림: 🟡 매수·기준선·돌파 3% 이내 접근·목표가 5% 이내 접근 / 🟢 매수 구간 도달 / 🔴 손절·기준선 이탈 / 🎯 목표가 도달 / 🚀 돌파
+//   국내주식: 평일 09:00~15:40 에만 확인(네이버 현재가). 코인: 10분마다(업비트 현재가).
+//   알림: 🟡 매수·기준선·돌파 3% 이내 접근·목표가 5% 이내 접근 / 🟠 손절가 3% 이내 접근 / 🟢 매수 구간 도달 / 🔴 손절·기준선 이탈 / 🎯 목표가 도달 / 🚀 돌파
 //         같은 알림은 하루 한 번, 조건이 꺼졌다가 다시 켜질 때만 다시 보낸다.
 //   봇 명령도 여기서 처리: 방송 대기·밤 실행 시간이 아니면 밀린 봇 메시지를 먼저 처리(관심종목 등록에 10분 안에 답장).
 //   실행: node watch.mjs            (평소)
@@ -162,7 +162,7 @@ async function main() {
   }
 
   const state = readJson(STATE, {});
-  const coinDue = !state.lastCoin || Date.now() - state.lastCoin >= 50 * 60000;
+  const coinDue = true; // 코인도 10분마다(대표 요청 12/2 — 도달 전 알림을 놓치지 않게). 업비트 현재가는 한 번에 묶어 부른다
   const todo = active.filter((x) => (x.market === 'KRX' ? krxOpen(k) : coinDue || !x.last_checked)); // 막 올라온 코인 콜은 50분 기다리지 않고 바로 확인
   if (!todo.length) { console.log(`확인할 종목 없음(장 시간 아님${coinDue ? '' : ', 코인은 50분 간격'})`); return; }
   const px = await fetchPrices(todo);

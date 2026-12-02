@@ -335,5 +335,13 @@ const N = 24 * 20;
   ok(evaluate(it, 13400).some((c) => c.key === 'near-tp:14000') && !evaluate(it, 13200).length && evaluate(it, 14000).some((c) => c.key === 'tp:14000') && !evaluate(it, 14000).some((c) => c.key === 'near-tp:14000'), '관심종목: 목표가 5% 이내 접근 알림 · 도달하면 도달 알림만');
 }
 
+{
+  const { evaluate } = await import('./watchlist.mjs');
+  const it = { name: '가나', buy: [100, 100], stop: [90], targets: [130] };
+  const k = (p) => evaluate(it, p).map((c) => c.key);
+  ok(k(92).includes('near-stop:90') && !k(95).includes('near-stop:90') && k(89).includes('stop:90') && !k(89).includes('near-stop:90'), '관심종목: 손절가 3% 이내 접근 → 미리 알림, 이탈하면 이탈 알림');
+  ok(k(102).includes('near-buy') && k(125).includes('near-tp:130'), '관심종목: 매수가 3%·목표가 5% 이내 접근 알림');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);
