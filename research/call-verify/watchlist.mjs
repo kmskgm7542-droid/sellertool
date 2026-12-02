@@ -105,12 +105,13 @@ export function upsertItem(w, { name, tier, levels = {}, hit = null, source = '�
   return it;
 }
 
+// 대표가 '관심 삭제 종목'으로 뺀다 — 같은 이름의 관심 항목·콜 추적 항목을 모두 닫는다(자동으로는 닫지 않음).
 export function removeItem(w, name) {
-  const it = w.items.find((x) => x.name === name && x.status !== 'closed');
-  if (!it) return null;
-  it.status = 'closed';
-  it.closed_at = new Date().toISOString();
-  return it;
+  const hit = w.items.filter((x) => x.name === name && x.status !== 'closed');
+  if (!hit.length) return null;
+  const now = new Date().toISOString();
+  for (const it of hit) { it.status = 'closed'; it.closed_at = now; it.removed_by_user = true; }
+  return hit[0];
 }
 
 export const fmt = (x) => (x == null ? '-' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: 8 }));

@@ -125,7 +125,7 @@ async function main() {
     const { added, expired } = syncCalls(w, loadLedger());
     if (added.length || expired.length) {
       if (!dry) saveWatch(w);
-      const lines = [...added.map((x) => `📌 추적 시작 ${describe(x)} (${x.note})`), ...expired.map((x) => `⏹ 추적 종료 ${x.name} — 기간 만료`)];
+      const lines = [...added.map((x) => `📌 추적 시작 ${describe(x)} (${x.note})`), ...expired.map((x) => `⌛ ${x.name} — 콜 기간 지남(추적은 계속, 그만 보려면 "관심 삭제 ${x.name}")`)];
       log(`콜 추적: 새 ${added.length} · 만료 ${expired.length}`);
       if (!dry) await send(`📡 텔레그램 콜 추적\n${lines.join('\n')}\n※ 매수가·손절가·목표가에 오면 알려 드립니다. 기록 알림이며 매수 신호 아님.`).catch((e) => log(`콜 추적 알림 실패: ${e.message}`));
       else console.log(lines.join('\n'));
@@ -178,7 +178,7 @@ async function main() {
     const fresh = newAlerts(state, it.call_id ? `call:${it.call_id}` : `${it.market}:${it.symbol}`, conds, k.date);
     for (const c of fresh) alerts.push(`${c.icon} ${it.name} [${it.tier}] ${c.text} — 현재 ${fmt(p)}\n   ${describe(it).replace(`${it.name} [${it.tier}] `, '')}${it.note ? `\n   (${it.note})` : ''}`);
     const why = advanceCall(it, conds);
-    if (why) alerts.push(`⏹ ${it.name} [콜] 추적 종료 — ${why}`);
+    if (why) alerts.push(`📍 ${it.name} [콜] 결과: ${why} — 추적은 계속(그만 보려면 "관심 삭제 ${it.name}")`);
   }
   log(`확인 ${todo.length}종목(주식 ${todo.filter((x) => x.market === 'KRX').length}·코인 ${todo.filter((x) => x.market === 'UPBIT').length}) · 새 알림 ${alerts.length}건`);
   if (dry) { console.log(alerts.join('\n') || '(새 알림 없음)'); return; }

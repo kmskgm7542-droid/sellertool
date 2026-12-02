@@ -315,10 +315,14 @@ const N = 24 * 20;
   ok(syncCalls(w, [row], now).added.length === 0, '콜 추적: 같은 콜은 한 번만');
   advanceCall(it, evaluate(it, 99));
   ok(it.filled && it.status === 'active', '콜 추적: 매수가 도달 → 체결');
-  ok(advanceCall(it, evaluate(it, 89)) === '손절' && it.status === 'closed', '콜 추적: 손절가 이탈 → 종료');
+  ok(advanceCall(it, evaluate(it, 89)) === '손절' && it.status === 'active' && it.result === '손절' && advanceCall(it, evaluate(it, 88)) === null, '콜 추적: 손절가 이탈 → 결과만 기록(추적 계속, 한 번만)');
   const w2 = { items: [], candidates: [] };
   syncCalls(w2, [row], now);
-  ok(syncCalls(w2, [], now + 8 * 86400).expired.length === 1 && w2.items[0].status === 'closed', '콜 추적: 기간 지나면 만료');
+  ok(syncCalls(w2, [], now + 8 * 86400).expired.length === 1 && w2.items[0].status === 'active' && w2.items[0].expired, '콜 추적: 기간 지나도 추적 계속(표시만)');
+  const { removeItem } = await import('./watchlist.mjs');
+  w2.items.push({ name: '가나', tier: '관심', status: 'active' });
+  removeItem(w2, '가나');
+  ok(w2.items.every((x) => x.status === 'closed' && x.removed_by_user) && syncCalls(w2, [row], now + 9 * 86400).added.length === 0 && w2.items[0].status === 'closed', '관심 삭제: 같은 이름 관심·콜 모두 닫고 다시 열지 않음');
   ok(callItem({ ...row, t_post_unix: String(now - 40 * 86400), horizon_days: '60' }, now) === null, '콜 추적: 30일 넘은 콜은 올리지 않음');
 }
 
