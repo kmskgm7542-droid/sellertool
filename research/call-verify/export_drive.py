@@ -41,6 +41,35 @@ def target_dir():
     return root / "call-verify-sync" if root else None
 
 
+PHOTO_SKIP = ("사생팬",)  # 대표 지시(12/2): 사생팬알림방은 제외
+
+
+def recent_photos(since_ts, limit=40):
+    """알림방 사진(data/tg_media) 중 since_ts 이후 저장된 것 — 김이사가 차트 이미지를 직접 읽어 콜을 확인(대표 승인 12/2 ①안).
+    사진마다 채널·시각·글을 함께 적은 목록(photos_index.txt)을 만든다. 돌려주는 값: [사진 경로...], 목록 문자열"""
+    media = DATA / "tg_media"
+    if not media.is_dir():
+        return [], ""
+    try:
+        msgs = json.loads((DATA / "result.json").read_text("utf-8")).get("messages", [])
+    except Exception:
+        msgs = []
+    by_media = {m.get("media"): m for m in msgs if m.get("media")}
+    out, lines = [], []
+    for f in sorted(media.glob("*"), key=lambda p: p.stat().st_mtime):
+        if f.stat().st_mtime <= since_ts or f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+            continue
+        m = by_media.get(f.name, {})
+        ch = m.get("channel", "")
+        if any(k in ch for k in PHOTO_SKIP):
+            continue
+        out.append(f)
+        when = datetime.fromtimestamp(m["date_unixtime"]).strftime("%m-%d %H:%M") if m.get("date_unixtime") else "?"
+        lines.append(f"{f.name} | {ch or '?'} | {when} | {(m.get('text') or '').replace(chr(10), ' / ')[:300]}")
+    out, lines = out[-limit:], lines[-limit:]
+    return out, "\n".join(lines)
+
+
 def collect():
     """복사 대상 파일 목록 (data/ 안의 검토용 파일만)."""
     out = [DATA / n for n in FILES if (DATA / n).exists()]

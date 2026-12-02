@@ -17,7 +17,9 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 sys.path.insert(0, str(HERE))
 from runlog import start as _start_log  # noqa: E402
-from export_drive import collect  # noqa: E402
+from export_drive import collect, recent_photos  # noqa: E402
+import os  # noqa: E402
+import time  # noqa: E402
 
 _start_log("drive_upload", DATA)
 try:
@@ -33,6 +35,10 @@ CFG = DATA / "drive.json"
 CHUNK = 5  # 한 번에 올리는 파일 수
 
 
+PHOTO_MODE = "--photos" in sys.argv  # 장중 1시간마다 알림방 새 사진만(tg_fast.py) — 대표 승인 12/2
+PHOTO_STATE = DATA / "photo_upload.json"
+
+
 def stage_files():
     """시각 접두어를 붙인 복사본을 만든다(드라이브 웹은 같은 이름이면 중복 파일이 생기므로)."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M")
@@ -40,6 +46,20 @@ def stage_files():
         shutil.rmtree(STAGE)
     STAGE.mkdir()
     out = []
+    # 알림방 사진: 사진 모드는 지난 업로드 뒤 새 것만, 매일 업로드는 최근 2일 것
+    st = json.loads(PHOTO_STATE.read_text("utf-8")) if PHOTO_STATE.exists() else {}
+    since = st.get("last", 0) if PHOTO_MODE else time.time() - 2 * 86400
+    photos, index = recent_photos(since)
+    for src in photos:
+        shutil.copy2(src, STAGE / f"{stamp}_photo_{src.name}")
+        out.append(STAGE / f"{stamp}_photo_{src.name}")
+    if photos:
+        (STAGE / f"{stamp}_photos_index.txt").write_text(index, "utf-8")
+        out.append(STAGE / f"{stamp}_photos_index.txt")
+    if PHOTO_MODE:
+        st["pending"] = max([p.stat().st_mtime for p in photos], default=st.get("last", 0))
+        PHOTO_STATE.write_text(json.dumps(st), "utf-8")
+        return stamp, out
     for src in collect():
         name = f"{stamp}_vod_{src.name}" if src.parent.name == "live_vod" else f"{stamp}_diag_{src.name}" if src.parent.name == "diag" else f"{stamp}_{src.name}"
         shutil.copy2(src, STAGE / name)
@@ -114,10 +134,11 @@ async def main():
     if not files:
         print("올릴 파일이 없습니다.")
         return
+    headless = os.environ.get("CV_HEADLESS") == "1"  # 장중 사진 업로드는 창 없이
     url = f"https://drive.google.com/drive/folders/{folder}"
     async with async_playwright() as pw:
         ctx = await pw.chromium.launch_persistent_context(
-            str(PROFILE), headless=False, locale="ko-KR", viewport={"width": 1200, "height": 900},
+            str(PROFILE), headless=headless, locale="ko-KR", viewport={"width": 1200, "height": 900},
             args=["--disable-blink-features=AutomationControlled"],
         )
         page = ctx.pages[0] if ctx.pages else await ctx.new_page()
@@ -152,6 +173,10 @@ async def main():
                 await ctx.close()
             except Exception:
                 pass
+    if PHOTO_MODE and PHOTO_STATE.exists():  # 올린 사진까지를 기록(다음에는 그 뒤 것만)
+        st = json.loads(PHOTO_STATE.read_text("utf-8"))
+        st["last"] = st.get("pending", st.get("last", 0))
+        PHOTO_STATE.write_text(json.dumps(st), "utf-8")
     print(f"드라이브 업로드 요청 완료: {len(files)}개를 {CHUNK}개씩 나눠 올림 (화면에서 {seen}개 확인, 접두어 {stamp}) → {url}")
 
 
