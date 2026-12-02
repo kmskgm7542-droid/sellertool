@@ -134,6 +134,8 @@ export function evaluate(it, price) {
   const stops = it.stop || [];
   for (const s of stops) if (price <= s) out.push({ key: `stop:${s}`, icon: '🔴', text: `손절가 ${fmt(s)} 이탈` });
   const brokeStop = stops.some((s) => price <= s);
+  // 손절가 3% 위까지 내려오면 미리 알림(대표 요청 12/2 — 매수·손절·목표 모두 도달 전에 대응)
+  for (const s of stops) if (price > s && price <= s * (1 + NEAR)) out.push({ key: `near-stop:${s}`, icon: '🟠', text: `손절가 ${fmt(s)} 3% 이내 접근(${(((price - s) / price) * 100).toFixed(1)}% 남음)` });
   if (it.buy && !brokeStop) {
     const [lo, hi] = it.buy;
     if (price <= hi) out.push({ key: 'buy', icon: '🟢', text: `매수 구간 도달(${lo === hi ? fmt(hi) : `${fmt(lo)}~${fmt(hi)}`}${price < lo ? ', 구간 아래' : ''})` });
