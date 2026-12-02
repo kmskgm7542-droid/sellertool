@@ -3,7 +3,7 @@
 // 매수가·손절가·목표가 도달을 텔레그램으로 알린다.
 //   · 대상: 방송 기록이 아닌 채널(사생팬·게시판·추가한 텔레그램 채널)의 ok=1(종목·손절·목표가 확정)이고 기간이 남은 콜. 게시 후 30일 넘은 콜은 올리지 않는다.
 //   · 한 콜 = 한 항목(call_id). 같은 종목의 관심 항목과 섞지 않는다.
-//   · 끝: 손절 이탈 / 마지막 목표 도달 / 기간 만료 → 알림 뒤 추적 종료(status closed).
+//   · 손절·최종 목표·기간 만료는 결과로 기록만 하고 추적은 계속 — 대표가 '관심 삭제 종목'으로 뺄 때까지(12/2 대표 지시).
 //   콜 원문·가격은 PC data/ 에만 있다. 이 파일은 규칙만 담는다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,26 +79,34 @@ export function syncCalls(w, rows, nowSec = Date.now() / 1000) {
     w.items.push(it);
     added.push(it);
   }
+  // 대표 지시(12/2): 대표가 '관심 삭제'로 뺄 때까지 계속 추적 — 기간이 지나도 닫지 않고 표시만 한다.
+  // 예전 규칙으로 자동 종료된 콜(손절·목표·만료)도 다시 연다(대표가 직접 지운 것은 removed_by_user 라 그대로).
   for (const it of w.items) {
-    if (!it.call_id || it.status === 'closed') continue;
-    if (it.expires_at && Date.parse(it.expires_at) / 1000 < nowSec) {
-      it.status = 'closed';
-      it.closed_reason = '기간 만료';
-      it.closed_at = new Date(nowSec * 1000).toISOString();
+    if (!it.call_id) continue;
+    if (it.status === 'closed' && !it.removed_by_user && it.closed_reason) {
+      it.status = 'active';
+      it.result ||= it.closed_reason === '기간 만료' ? null : it.closed_reason;
+      delete it.closed_reason;
+      delete it.closed_at;
+    }
+    if (it.status !== 'closed' && !it.expired && it.expires_at && Date.parse(it.expires_at) / 1000 < nowSec) {
+      it.expired = true;
       expired.push(it);
     }
   }
   return { added, expired };
 }
 
-// 가격 판정 뒤 콜 상태 정리 — 켜진 조건(conds)을 보고 체결·종료를 기록한다. 종료되면 사유 문자열.
+// 가격 판정 뒤 콜 결과 기록 — 체결·손절·최종 목표를 처음 일어났을 때 한 번만 기록하고 그 사유를 돌려준다.
+// 추적은 닫지 않는다(대표가 '관심 삭제'로 뺄 때까지 가격 알림 계속).
 export function advanceCall(it, conds, nowIso = new Date().toISOString()) {
   if (!it.call_id) return null;
   if (!it.filled && conds.some((c) => c.key === 'buy')) { it.filled = true; it.filled_at = nowIso; }
+  if (it.result) return null;
   let why = null;
   if (conds.some((c) => c.key.startsWith('stop:'))) why = it.filled ? '손절' : '매수 전 손절가 이탈';
   else if (it.filled && conds.some((c) => c.key === `tp:${it.targets[it.targets.length - 1]}`)) why = '최종 목표 도달';
-  if (why) { it.status = 'closed'; it.closed_reason = why; it.closed_at = nowIso; }
+  if (why) { it.result = why; it.result_at = nowIso; }
   return why;
 }
 
