@@ -1,6 +1,6 @@
 """
 텔레그램 콜 수시 반영(대표 요청 2026-12-01 "시간 관계없이 확인하고 적용") — 관심종목 확인(watch_run.bat, 10분마다) 앞에서 돈다.
-  1) 텔레그램 채널 새 글 받기(tg_collect.py --auto, 20분 간격)
+  1) 텔레그램 채널 새 글 받기(tg_collect.py --auto, 20분 간격) · 장중(평일 09:00~15:40)에는 1시간마다 알림방 새 사진을 드라이브에(drive_upload.py --photos)
   2) '정보 알림 채널'에 새 알림이 왔으면 유튜브 게시판도 받기(yt_posts.py, 창 없이)
   3) 새 글이 있으면 장부 갱신(run.mjs parse … --tg / parse yt_result.json → merge)
   → 이어서 watch.mjs 가 새 콜을 '콜' 항목으로 올리고(📌 추적 시작) 매수·손절·목표 도달을 알린다.
@@ -75,6 +75,24 @@ def run(args, timeout, env=None):
         return -1, f"시간 초과({timeout}초)"
 
 
+def photos_hourly(st, now):
+    """장중(평일 09:00~15:40) 1시간마다 알림방 새 사진을 드라이브에 올린다 → 김이사가 정각 20분쯤 차트를 읽고 콜을 확인(대표 승인 12/2)."""
+    hm = now.hour * 60 + now.minute
+    if now.weekday() >= 5 or not (9 * 60 <= hm <= 15 * 60 + 40) or time.time() - st.get("photo_last", 0) < 55 * 60:
+        return
+    media = DATA / "tg_media"
+    ps = DATA / "photo_upload.json"
+    last = json.loads(ps.read_text("utf-8")).get("last", 0) if ps.exists() else time.time() - 3 * 3600
+    if not ps.exists():  # 처음: 최근 3시간 것부터
+        ps.write_text(json.dumps({"last": last}), "utf-8")
+    if not media.is_dir() or not any(p.stat().st_mtime > last for p in media.iterdir()):
+        return
+    st["photo_last"] = time.time()
+    STATE.write_text(json.dumps(st), "utf-8")
+    rc, msg = run([sys.executable, "-u", "drive_upload.py", "--photos"], 600, dict(os.environ, CV_HEADLESS="1"))
+    log(f"알림방 사진 드라이브 업로드: {msg}" if rc == 0 else f"알림방 사진 업로드 실패(18:30·21:30 업로드에 포함): {msg}")
+
+
 def main():
     DATA.mkdir(exist_ok=True)
     now = datetime.now(KST)
@@ -95,6 +113,7 @@ def main():
         new = {ch: n - before.get(ch, 0) for ch, n in after.items() if n > before.get(ch, 0)}
         if rc != 0:
             log(f"텔레그램 수집 실패: {msg}")
+        photos_hourly(st, now)
         if not new:
             return
         log("텔레그램 새 글: " + ", ".join(f"{ch} {n}건" for ch, n in new.items()))
