@@ -127,6 +127,7 @@ export function describe(it) {
 
 // 현재가로 판정 — 켜진 조건 목록. key 는 알림 중복 방지용.
 export const NEAR = 0.03;
+export const NEAR_TP = 0.05;
 export function evaluate(it, price) {
   const out = [];
   if (!(price > 0)) return out;
@@ -142,7 +143,11 @@ export function evaluate(it, price) {
     if (price < it.line) out.push({ key: 'line', icon: '🔴', text: `기준선 ${fmt(it.line)} 이탈` });
     else if (price <= it.line * (1 + NEAR)) out.push({ key: 'near-line', icon: '🟡', text: `기준선 ${fmt(it.line)} 3% 이내 접근` });
   }
-  for (const t of it.targets || []) if (price >= t) out.push({ key: `tp:${t}`, icon: '🎯', text: `목표가 ${fmt(t)} 도달` });
+  // 목표가: 도달 🎯, 5% 아래까지 오면 🟡 미리 알림(대표 요청 12/2 — 관심종목·콜 모두)
+  for (const t of it.targets || []) {
+    if (price >= t) out.push({ key: `tp:${t}`, icon: '🎯', text: `목표가 ${fmt(t)} 도달` });
+    else if (price >= t * (1 - NEAR_TP)) out.push({ key: `near-tp:${t}`, icon: '🟡', text: `목표가 ${fmt(t)} 5% 이내 접근(${(((t - price) / price) * 100).toFixed(1)}% 남음)` });
+  }
   if (it.breakout) {
     if (price >= it.breakout) out.push({ key: 'brk', icon: '🚀', text: `돌파 기준 ${fmt(it.breakout)} 위` });
     else if (price >= it.breakout * (1 - NEAR)) out.push({ key: 'near-brk', icon: '🟡', text: `돌파 기준 ${fmt(it.breakout)} 3% 이내 접근` });
