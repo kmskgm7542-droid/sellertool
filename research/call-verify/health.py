@@ -145,8 +145,8 @@ def main():
             near = " ".join(x.get("text", "") for x in segs[max(0, i - 2): i + 4])  # 앞 2·뒤 3구간(약 1분)
             if not CALL_WORDS.search(near):
                 continue
-            # 뒤에 '님'이 붙으면 시청자 닉네임(예: "G63님")이라 뺀다
-            for tok in set(re.findall(r"(?<![A-Za-z0-9])([A-Z][A-Z0-9]{1,5}(?:\s?\d)?)(?![A-Za-z0-9]|\s?님)", s.get("text", ""))):
+            # 뒤에 '님'·'형님'이 붙으면 시청자 닉네임(예: "G63님", 12/2 "G63 형님")이라 뺀다
+            for tok in set(re.findall(r"(?<![A-Za-z0-9])([A-Z][A-Z0-9]{1,5}(?:\s?\d)?)(?![A-Za-z0-9]|\s?(?:님|형님|형|누님))", s.get("text", ""))):
                 tok = tok.replace(" ", "")  # "LK 3" = "LK3"
                 if not known(tok):
                     cnt[tok] = cnt.get(tok, 0) + 1
