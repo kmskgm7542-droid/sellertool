@@ -11,7 +11,12 @@
       "Bash(./.venv/bin/python -m pytest *)",
       "mcp__Claude_Code_Remote__send_later",
       "mcp__Claude_Code_Remote__update_trigger",
-      "mcp__Claude_Code_Remote__list_triggers"
+      "mcp__Claude_Code_Remote__list_triggers",
+      "mcp__Notion__notion-update-page",
+      "mcp__Notion__notion-create-pages",
+      "mcp__Notion__notion-update-view",
+      "mcp__Notion__notion-create-view",
+      "mcp__Notion__notion-update-data-source"
     ]
   }
 }
