@@ -134,6 +134,17 @@ function finishCall(seg, entryMode, entry, entryRange, name, rules, whole, pre =
     for (const m of [...w.matchAll(re)]) {
       raw.push({ price: toPrice(m[1], m[2]) });
       w = blank(w, m);
+      // "목표 2750 3100" "목표 2750, 3100" — 목표 뒤에 이어 적은 가격도 2차·3차 목표(12/3 한국첨단소재 2차 목표 누락)
+      if (re === TP_LEAD_RE) {
+        let at = m.index + m[0].length;
+        for (;;) {
+          const n = new RegExp(String.raw`^\s*[,/]?\s*` + P).exec(w.slice(at));
+          if (!n) break;
+          raw.push({ price: toPrice(n[1], n[2]) });
+          w = blank(w, { index: at, 0: n[0] });
+          at += n[0].length;
+        }
+      }
     }
   }
   for (const m of w.matchAll(TP_UNIT_RE)) raw.push({ price: toPrice(m[1], m[2]) });
