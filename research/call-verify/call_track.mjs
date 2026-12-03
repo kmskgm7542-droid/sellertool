@@ -10,7 +10,8 @@ import path from 'node:path';
 import { DATA } from './watchlist.mjs';
 
 // 텔레그램 쪽 채널: 방송 기록('방송(…)')이 아닌 모든 채널 — 사생팬·유튜브 게시판과, tg_pick 으로 추가한 텔레그램 채널(예: 스윙관점방)
-export const isTrackChannel = (ch) => Boolean(ch) && !/^방송/.test(ch);
+// + 김이사 대행 수신함 콜('방송(김이사 대조)') — 알림방·방송에서 김이사가 확인해 넣은 콜도 알림 대상(12/3: 한국첨단소재·금호건설·메이플파이낸스가 추적에서 빠졌던 일)
+export const isTrackChannel = (ch) => Boolean(ch) && (!/^방송/.test(ch) || ch === '방송(김이사 대조)');
 const MAX_AGE_DAYS = 30;
 
 export function readCsv(file) {
