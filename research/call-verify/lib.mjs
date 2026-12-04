@@ -167,13 +167,16 @@ function finishCall(seg, entryMode, entry, entryRange, name, rules, whole, pre =
   return { ok, name, entryMode, entry, sl, tps, horizonDays: hz.days, stopBasis: sb.basis, stopHours: sb.hours, flags, segment: seg };
 }
 
+// 해시태그 종목명 — '#시황'·'#1204마감시황' 같은 머리 태그는 건너뛴다(12/4 브이엠 글이 '시황'으로 잡혀 종목코드 없음 경보)
+const firstTag = (src) => [...src.matchAll(/#([^\s#]+)/g)].map((m) => m[1]).find((t) => !/^(?:\d*마감)?시황$|^시가$|^굿모닝/.test(t)) ?? null;
+
 // 한 글에 여러 종목의 콜이 있을 수 있다 → "매수" 앵커마다 하나의 콜로 자른다
 export function parseCalls(text, rules) {
   const src = normalizePrices(text).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
   // 2차·3차 매수 앵커는 새 콜이 아니라 앞 콜의 추가 매수 → 앞 콜 구간에 붙인다(진입은 1차 가격)
   const anchors = [...src.matchAll(ENTRY_RE)].filter((a, k) => k === 0 || !/[2-9]\s*차\s*(?:분할\s*)?(?:매수|진입)/.test(a[0]));
   if (!anchors.length) {
-    const c = finishCall(src, null, null, false, (src.match(/#([^\s#]+)/) || [])[1] ?? null, rules, src);
+    const c = finishCall(src, null, null, false, firstTag(src), rules, src);
     c.flags.unshift('진입 정보 없음');
     return [c];
   }
@@ -185,7 +188,7 @@ export function parseCalls(text, rules) {
     // 종목명: 앵커 바로 앞 단어(같은 문장 안), 없으면 해시태그
     const preText = src.slice(segStart, a.index);
     const before = preText.trim().split(/[\s,·]+/).filter(Boolean);
-    const stop = /^(오늘|내일|지금|다시|단타|단기|스윙|중기|장기|사생팬|사생팬전용|회원|전용|현재|현재가|여기|이건|그리고|또는|리스크|추세|눌림|돌파|매도|익절|손절|분할|자리|부근|종가|시간|일봉|이탈|설명|영상|및|등|약|각|그|이|저|더|좀|꼭|잘)$/;
+    const stop = /^(오늘|내일|지금|시황|시가|굿모닝|다시|단타|단기|스윙|중기|장기|사생팬|사생팬전용|회원|전용|현재|현재가|여기|이건|그리고|또는|리스크|추세|눌림|돌파|매도|익절|손절|분할|자리|부근|종가|시간|일봉|이탈|설명|영상|및|등|약|각|그|이|저|더|좀|꼭|잘)$/;
     // "폼좋아지네요" "이탈컷잡고" "설명드린대로" 같은 서술어는 종목명이 아니다
     const verbish = /(잡고|하고|해서|네요|어요|아요|지요|죠$|습니다|합니다|드린|하는|좋아|컷|관점)/; // '스윙관점' 같은 매매 관점 표현(11/24 제주반도체 글)
     const isName = (word, minLen) => {
@@ -203,7 +206,7 @@ export function parseCalls(text, rules) {
     }
     // 앞 세 단어에 없으면 첫 콜에 한해 글머리 단어("인터폴드 설명드린대로 … 65.8 이탈컷잡고 71원 매수")
     if (!name && i === 0) for (const wd of before) if ((name = isName(wd, 2))) break;
-    if (!name) name = (src.match(/#([^\s#]+)/) || [])[1] ?? null;
+    if (!name) name = firstTag(src);
     let entryMode;
     let entry = null;
     let range = false;
