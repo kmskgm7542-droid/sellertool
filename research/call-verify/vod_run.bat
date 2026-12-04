@@ -6,8 +6,7 @@ cd /d "%~dp0"
 if not exist data mkdir data
 set "LOG=data\vod.log"
 echo [%date% %time%] vod_run 시작 >> "%LOG%"
-rem 바탕화면 바로가기(텔레그램 채널 고르기 등) — 없을 때만 만든다
-powershell -NoProfile -ExecutionPolicy Bypass -File make_shortcuts.ps1 >> "%LOG%" 2>&1
+rem 바탕화면 바로가기는 자동으로 만들지 않는다(12/4 대표 지시 — 필요하다고 할 때만 make_shortcuts.ps1 수동 실행)
 python -u yt_live.py >> "%LOG%" 2>&1
 call :find_node
 rem 김이사 대행 수신함(드라이브 call-verify-inbox) — 받아서 봇 명령과 같은 규칙으로 처리(콜 기록·소급·취소·관심종목·별칭)
