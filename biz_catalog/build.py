@@ -7,7 +7,8 @@ def tiers(cny):
 def mk(src,name,w=560):
     if not src or not os.path.exists(src): return None
     out=os.path.join(S,'img',name+'.jpg')
-    subprocess.run(['convert',src+'[0]','-auto-orient','-background','white','-flatten','-resize',f'{w}x>','-strip','-quality','78',out],check=True)
+    subprocess.run(['convert',src+'[0]','-auto-orient','-background','white','-flatten','-resize',f'{w}x>','-strip','-quality','78',out],capture_output=True)
+    if not os.path.exists(out) or os.path.getsize(out)<500: return None
     return 'img/'+name+'.jpg'
 hp={x['model']:x for x in json.load(open(os.path.join(B,'big_xl/mapping.json'))) if str(x.get('model','')).startswith(('YLNT','YNNT','DSNT'))}
 KO={'YLNT-021':'리락쿠마 핫팩 A','YLNT-022':'리락쿠마 핫팩 B','YLNT-023':'리락쿠마 핫팩 C','YLNT-025':'리락쿠마 모양 핫팩 A','YLNT-044':'리락쿠마 모양 핫팩 B',
@@ -122,7 +123,6 @@ groups.append(('가격 확인 중인 품목','공급처에 가격과 수량을 �
  nn(96,'CK-FIG','치이카와 피규어 · 블라인드박스류','피규어 · 블라인드박스','확인 중',None),
  nn(97,'SR-KEYWALL','산리오 등 캐릭터 키링 · 참','키링 · 참 여러 종','확인 중',None),
  nn(95,'DS-RUBBER','디즈니 소프트 러버 참 · 키링류','소프트 러버 소품','확인 중',None),
- nn(98,'PK-FIG','포켓몬 피규어류','피규어','확인 중',None),
  nn(99,'UMB','짱구 · 헬로키티 캐릭터 우산','우산','확인 중',None),
  nn(92,'FAN-KT','헬로키티 핸디 미니 선풍기','손잡이형 선풍기','확인 중',None),
  nn(93,'FAN-BR','브라운 곰 캐릭터 핸디 미니 선풍기','손잡이형 · 탁상형','확인 중',None),
