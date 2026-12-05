@@ -1,0 +1,108 @@
+<title>비에스케어 겨울 상품 제안서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 얇은 문서형 머리말 → 공급 조건 요약 띠 → 종류별 제품 격자(세로 포스터 비율 카드) → 거래 조건 */
+:root{
+  --bg:#fbf9f7; --surface:#ffffff; --ink:#2a2422; --muted:#7a6f6a; --line:#e6dfda;
+  --accent:#b8324a; --accent-soft:#f6e4e7; --note:#fff6dc; --note-ink:#6b5310;
+  --display:"Gowun Dodum","Noto Sans KR",system-ui,sans-serif;
+  --text:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1c1817; --surface:#262120; --ink:#f1ebe8; --muted:#a99d97; --line:#3a3331;
+  --accent:#f08da0; --accent-soft:#3b2429; --note:#3a3117; --note-ink:#f0dc9a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1c1817; --surface:#262120; --ink:#f1ebe8; --muted:#a99d97; --line:#3a3331;
+  --accent:#f08da0; --accent-soft:#3b2429; --note:#3a3117; --note-ink:#f0dc9a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:36px}
+.top{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0;text-wrap:balance;font-weight:400}
+.lede{margin:0;max-width:62ch;color:var(--muted)}
+.draft{align-self:flex-start;background:var(--note);color:var(--note-ink);font-size:12.5px;padding:4px 10px;border-radius:4px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);background:var(--surface)}
+.facts div{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.facts dt{font-size:12px;color:var(--muted);margin:0 0 2px}
+.facts dd{margin:0;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:13.5px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.group{display:flex;flex-direction:column;gap:16px}
+.group>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+h2{font-family:var(--display);font-size:24px;margin:0;font-weight:400}
+.group>header p{margin:0;color:var(--muted);flex:1 1 260px;min-width:0}
+.count{font-size:13px;color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.shot{aspect-ratio:9/13;background:var(--accent-soft);overflow:hidden;display:flex}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.noimg{margin:auto;color:var(--muted);font-size:13px}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.model{margin:0;font-size:12px;color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+h3{margin:0;font-size:16px;line-height:1.4;font-weight:700;text-wrap:balance}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:13px}
+.spec dt{color:var(--muted)} .spec dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums}
+.price{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:auto}
+.price th{font-weight:500;color:var(--muted);font-size:11.5px;padding:6px 4px 2px;text-align:left;border-top:1px solid var(--line)}
+.price td{padding:0 4px 2px;font-weight:700}
+.price td:first-child{color:var(--accent)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.terms section{background:var(--surface);border:1px solid var(--line);padding:18px;min-width:0}
+.terms h2{font-size:20px;margin-bottom:8px}
+.terms ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.todo{background:var(--note);color:var(--note-ink);padding:1px 6px;border-radius:3px;font-size:13px}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">BS CARE · 2026 WINTER</p>
+    <h1>겨울 캐릭터 온열 상품 제안서</h1>
+    <p class="lede">핫팩, 스팀 아이마스크, 담요 {{N}}종의 공급 조건을 정리했습니다. 가격은 박스 수량에 따라 세 단계로 달라집니다.</p>
+    <span class="draft">견본 초안 · 2026년 12월 5일 기준 · 내부 검토용</span>
+  </header>
+
+  <dl class="facts">
+    <div><dt>공급사</dt><dd>비에스케어</dd></div>
+    <div><dt>가격 기준</dt><dd>부가세 별도 · 원화</dd></div>
+    <div><dt>수량 할인</dt><dd>5박스부터 · 10박스부터</dd></div>
+    <div><dt>판권</dt><dd>국내 상표권자 수입 동의 확보 예정</dd></div>
+    <div><dt>인증</dt><dd>KC 등 국내 인증 진행 예정</dd></div>
+  </dl>
+
+  <nav aria-label="제품 종류">{{NAV}}</nav>
+
+  {{SECTIONS}}
+
+  <div class="terms">
+    <section>
+      <h2>거래 조건</h2>
+      <ul>
+        <li>가격 단위: 핫팩은 10매입 1팩, 아이마스크는 5매입 1팩, 담요는 1장 기준입니다.</li>
+        <li>수량 단계: 품목별 1~4박스, 5~9박스, 10박스 이상.</li>
+        <li>납기: <span class="todo">확정 전</span> 발주 후 일정은 수입 통관과 인증 일정에 따라 안내합니다.</li>
+        <li>결제·반품: <span class="todo">확정 전</span></li>
+        <li>가격은 환율과 매입가 변동에 따라 바뀔 수 있습니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>판권과 인증</h2>
+      <ul>
+        <li>캐릭터 상품은 국내 상표권자의 수입 동의를 받은 뒤 공급합니다. 현재는 확보 예정 단계입니다.</li>
+        <li>핫팩은 KC 안전확인 대상입니다. 인증 완료 후 공급합니다.</li>
+        <li>스팀 아이마스크와 담요의 인증 구분은 확인 중입니다.</li>
+        <li>제품 이미지는 공급처 제공 자료입니다. 이미지 속 외국어 문구는 현지 판매용 안내입니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>문의</h2>
+      <ul>
+        <li>비에스케어</li>
+        <li>담당자 · 전화 · 이메일: <span class="todo">기입 예정</span></li>
+      </ul>
+    </section>
+  </div>
+  <footer>이 문서는 견본 초안입니다. 외부 전달 전 판권, 인증, 가격을 확정해야 합니다.</footer>
+</div>

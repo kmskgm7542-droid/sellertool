@@ -1,0 +1,1528 @@
+[
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 2,
+  "model": "YLNT-021",
+  "name_cn": "轻松小熊暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.2,
+  "barcode": "6979359860211",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image1.png",
+    "drive_id": "1tZCKV5Q1Vi_JzandhWiO9Ek_oHv_6xGM",
+    "bytes": 8215402,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image1.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 2,
+     "to_row": 2,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 3,
+  "model": "YLNT-022",
+  "name_cn": "轻松小熊暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.2,
+  "barcode": "6979359860228",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image2.png",
+    "drive_id": "1zbl2mT00KZq3wAchmJU5Lww8E7fR1vkq",
+    "bytes": 9261878,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image2.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 3,
+     "to_row": 3,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 4,
+  "model": "YLNT-023",
+  "name_cn": "轻松小熊暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.2,
+  "barcode": "6979359860235",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image12.png",
+    "drive_id": "1LpV6WrJngJPs5fP0QPte6IVFJeOxX6QB",
+    "bytes": 8869839,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image12.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 4,
+     "to_row": 4,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 5,
+  "model": "YLNT-025",
+  "name_cn": "轻松小熊造型款暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.4,
+  "barcode": "6979359860259",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "앵커 위치로 확정(그림은 10MB 초과로 미확인)",
+  "images": [
+   {
+    "file": "image18.png",
+    "drive_id": "1y6c9mkQNQVXBb5JLJqJpgFhueGX228O3",
+    "bytes": 12500378,
+    "local": null,
+    "px": null,
+    "kind": "불명(10MB 초과로 내려받지 못함)",
+    "anchor": {
+     "from_row": 5,
+     "to_row": 5,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 6,
+  "model": "YLNT-044",
+  "name_cn": "轻松小熊造型款暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6979359860440",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image22.jpeg",
+    "drive_id": "1xOO4Mg-NPywxk18GnxjTsqVmMywUoBVd",
+    "bytes": 1629126,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image22.jpeg",
+    "px": [
+     2708,
+     4851
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 6,
+     "to_row": 6,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 7,
+  "model": "YNNT-083",
+  "name_cn": "三丽鸥系列造型款暖贴(库洛米）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141393",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image17.png",
+    "drive_id": "1qXMH0skUXCNwsoYz0c5VBzmdFAZiQ9yc",
+    "bytes": 2447108,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image17.png",
+    "px": [
+     1294,
+     2300
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 7,
+     "to_row": 7,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 8,
+  "model": "YNNT-084",
+  "name_cn": "三丽鸥系列造型款暖贴(美乐蒂）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141409",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image11.png",
+    "drive_id": "18lk8j19ELpSO8eFPVFFCVda-q5t6EkY9",
+    "bytes": 2310666,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image11.png",
+    "px": [
+     1294,
+     2300
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 8,
+     "to_row": 8,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 9,
+  "model": "YNNT-085",
+  "name_cn": "三丽鸥系列造型款暖贴(玉桂狗）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141416",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image8.png",
+    "drive_id": "1IjiYpwwhAYw8h91XBdWOcdUIj9AW22DF",
+    "bytes": 2877479,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image8.png",
+    "px": [
+     1295,
+     2301
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 9,
+     "to_row": 9,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 10,
+  "model": "YNNT-086",
+  "name_cn": "三丽鸥系列造型款暖贴(紫KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141423",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image5.png",
+    "drive_id": "1-scPsKCbs6qWJC1kU5Tp4uhnjiRtlQLX",
+    "bytes": 2636874,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image5.png",
+    "px": [
+     1294,
+     2300
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 10,
+     "to_row": 10,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 11,
+  "model": "YNNT-087",
+  "name_cn": "三丽鸥系列造型款暖贴(粉KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141430",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image9.png",
+    "drive_id": "1CivmbRMvlzK6zQ9lU3qFAyd8geNy-r5l",
+    "bytes": 1812296,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image9.png",
+    "px": [
+     1280,
+     2275
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 11,
+     "to_row": 11,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 12,
+  "model": "YNNT-088",
+  "name_cn": "三丽鸥系列造型款暖贴(绿KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141447",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image7.png",
+    "drive_id": "1dsmwEu31zEkQi8_WT6-Yoawllxe0GU12",
+    "bytes": 2461190,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image7.png",
+    "px": [
+     1294,
+     2301
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 12,
+     "to_row": 12,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 13,
+  "model": "YNNT-089",
+  "name_cn": "三丽鸥系列造型款暖贴(粉KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141454",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image6.png",
+    "drive_id": "1hCdfxbe7_avNAe31BQuoiDiVf1ybKYbd",
+    "bytes": 2038334,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image6.png",
+    "px": [
+     1294,
+     2300
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 13,
+     "to_row": 13,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 14,
+  "model": "YNNT-090",
+  "name_cn": "三丽鸥系列暖贴(红蓝KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.7,
+  "barcode": "6927155141874",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image4.png",
+    "drive_id": "1XBFi-ifFGWNeDS6XV_QxFlkGuKcRQROp",
+    "bytes": 8453108,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image4.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 14,
+     "to_row": 14,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 15,
+  "model": "YNNT-091",
+  "name_cn": "三丽鸥系列造型款暖贴(蓝KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155141881",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image10.png",
+    "drive_id": "1PzURIv15E8FO3BuM_vowRo5-KTn6D61x",
+    "bytes": 1958855,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image10.png",
+    "px": [
+     1280,
+     2276
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 15,
+     "to_row": 15,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 16,
+  "model": "YNNT-092",
+  "name_cn": "三丽鸥系列暖手宝(粉KT）",
+  "spec": null,
+  "pack": "1*50",
+  "price": 4.7,
+  "barcode": "6927155141898",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image21.jpeg",
+    "drive_id": "1Qr6JsUV6KWI7_tvRItEIZ2mO9yP68SFG",
+    "bytes": 256814,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image21.jpeg",
+    "px": [
+     1295,
+     2301
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 16,
+     "to_row": 16,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 17,
+  "model": "YNNT-093",
+  "name_cn": "三丽鸥系列暖贴(粉KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.7,
+  "barcode": "6927155143281",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image3.png",
+    "drive_id": "1M6OpVvB9dH2pI4zGX0L9FZ9Z-xPN7zSY",
+    "bytes": 8506187,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image3.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 17,
+     "to_row": 17,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 18,
+  "model": "YNNT-103",
+  "name_cn": "三丽鸥系列造型款暖贴(蓝KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155144172",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image20.png",
+    "drive_id": "1b32nHH_GDfeMvWOTCxy6B_jfuCjgEZ1C",
+    "bytes": 2618837,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image20.png",
+    "px": [
+     1294,
+     2300
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 18,
+     "to_row": 18,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 19,
+  "model": "YNNT-104",
+  "name_cn": "三丽鸥系列造型款暖贴(粉KT）",
+  "spec": null,
+  "pack": "1*40",
+  "price": 4.8,
+  "barcode": "6927155144189",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image19.png",
+    "drive_id": "1zrqvB3KRls4lZnYdDQt8BiqmTDIUErz9",
+    "bytes": 5040686,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image19.png",
+    "px": [
+     2588,
+     4601
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 19,
+     "to_row": 19,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 20,
+  "model": "DSNT-D312",
+  "name_cn": "东方草本系列暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 3.7,
+  "barcode": "6978633163123",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image16.png",
+    "drive_id": "195uk0U2ULNdUDz7DzdNXnDIaNvaLKm58",
+    "bytes": 10213031,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image16.png",
+    "px": [
+     2589,
+     4601
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 20,
+     "to_row": 20,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 21,
+  "model": "DSNT-D313",
+  "name_cn": "东方草本系列暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 3.7,
+  "barcode": "6978633163130",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "앵커 위치로 확정(그림은 10MB 초과로 미확인)",
+  "images": [
+   {
+    "file": "image14.png",
+    "drive_id": "1QYLrrPkq0dKaH_bKWBWjzFGqkbVBC4XR",
+    "bytes": 11794190,
+    "local": null,
+    "px": null,
+    "kind": "불명(10MB 초과로 내려받지 못함)",
+    "anchor": {
+     "from_row": 21,
+     "to_row": 21,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 22,
+  "model": "DSNT-D314",
+  "name_cn": "东方草本系列暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 3.7,
+  "barcode": "6978633163147",
+  "barcode_ean13_checkdigit_ok": true,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 품번 일치)",
+  "images": [
+   {
+    "file": "image15.png",
+    "drive_id": "1CnW5i8p_2ujw2Fdj4i2xp_x6N42Ixfi2",
+    "bytes": 9634649,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image15.png",
+    "px": [
+     2589,
+     4601
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 22,
+     "to_row": 22,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_핫팩",
+  "sheet": "Sheet1",
+  "row": 23,
+  "model": "DSNT-D315",
+  "name_cn": "东方草本系列暖贴",
+  "spec": null,
+  "pack": "1*40",
+  "price": 3.7,
+  "barcode": "6978633163157",
+  "barcode_ean13_checkdigit_ok": false,
+  "pairing": "확정(앵커는 22행 맨 아래에서 시작해 23행으로 걸침 → 포스터에 인쇄된 품번 DSNT-D315 로 확인)",
+  "images": [
+   {
+    "file": "image13.png",
+    "drive_id": "1Z0o-yhoLml4ZKw1jbkGykn74n2NdVBN8",
+    "bytes": 8903085,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/hotpack/image13.png",
+    "px": [
+     2588,
+     4600
+    ],
+    "kind": "포스터(중국어 홍보 포스터, 품번 인쇄)",
+    "anchor": {
+     "from_row": 22,
+     "to_row": 23,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 3,
+  "seq": "1",
+  "model": "SLOSN-5209",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty红色",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image1.jpeg",
+    "drive_id": "1qwx8oX6MJ8Vhzszuf6W-Vx0YHD3PHrAl",
+    "bytes": 1320092,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image1.jpeg",
+    "px": [
+     5146,
+     3892
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 3,
+     "to_row": 3,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 4,
+  "seq": "4",
+  "model": "SLOSN-5212",
+  "name_cn": "三丽鸥家族系列收纳箱-Kuromi",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image2.jpeg",
+    "drive_id": "10r_JF7v_BVQlLbx0cZ9Oy-X9UqUmTVYu",
+    "bytes": 1105512,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image2.jpeg",
+    "px": [
+     4550,
+     3975
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 4,
+     "to_row": 4,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 5,
+  "seq": "5",
+  "model": "SLOSN-5213",
+  "name_cn": "三丽鸥家族系列收纳箱-Kuromi小熊",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image3.jpeg",
+    "drive_id": "1PC_dzenJZjcU88NKqI836bJP8WjzkQwB",
+    "bytes": 1196691,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image3.jpeg",
+    "px": [
+     4304,
+     3915
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 5,
+     "to_row": 5,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 6,
+  "seq": "6",
+  "model": "SLOSN-5339",
+  "name_cn": "三丽鸥家族系列收纳箱-大耳狗",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image4.jpeg",
+    "drive_id": "1auduhE4qKN2fIis2cMwGU4UbjohQgK3S",
+    "bytes": 89211,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image4.jpeg",
+    "px": [
+     1280,
+     1280
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 6,
+     "to_row": 6,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 7,
+  "seq": "7",
+  "model": "SLOSN-5368",
+  "name_cn": "三丽鸥家族系列收纳箱-美乐蒂",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image5.jpeg",
+    "drive_id": "1zW7540xTBqvlB5WgqyJctUhHin-P1tFX",
+    "bytes": 45370,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image5.jpeg",
+    "px": [
+     559,
+     447
+    ],
+    "kind": "제품 사진(공장 실물 스냅, 배경 지저분)",
+    "anchor": {
+     "from_row": 7,
+     "to_row": 7,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 8,
+  "seq": "8",
+  "model": "SLOSN-5369",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty粉色",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image6.jpeg",
+    "drive_id": "1j2r9U4uC0GAv4u4Ak4R8mfATvACPw0Yf",
+    "bytes": 200434,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image6.jpeg",
+    "px": [
+     1702,
+     1276
+    ],
+    "kind": "제품 사진(공장 실물 스냅, 배경 지저분)",
+    "anchor": {
+     "from_row": 8,
+     "to_row": 8,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 9,
+  "seq": "10",
+  "model": "SLOSN-5394",
+  "name_cn": "三丽鸥家族系列收纳箱-凯蒂猫红蓝",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image7.png",
+    "drive_id": "1AfqHzYZvqE9xNuhd5GVFiGJrISkghSEL",
+    "bytes": 364513,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image7.png",
+    "px": [
+     590,
+     543
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 9,
+     "to_row": 9,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 10,
+  "seq": "11",
+  "model": "SLOSN-5395",
+  "name_cn": "三丽鸥家族系列收纳箱-凯蒂猫蓝白",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image8.png",
+    "drive_id": "1Rht8ruefJYuRuP4ICJjg0q_rTjaoTgtY",
+    "bytes": 320918,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image8.png",
+    "px": [
+     575,
+     513
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 10,
+     "to_row": 10,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 11,
+  "seq": "12",
+  "model": "SLOSN-6408",
+  "name_cn": "三丽鸥家族系列收纳箱-酷洛米波点",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image11.png",
+    "drive_id": "1DffkWqka-_YK4gwqbRYpmRKEUqt3_7CX",
+    "bytes": 210223,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image11.png",
+    "px": [
+     426,
+     381
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 11,
+     "to_row": 11,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 12,
+  "seq": "13",
+  "model": "SLOSN-6409",
+  "name_cn": "三丽鸥家族系列收纳箱-凯蒂猫浅蓝",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image9.png",
+    "drive_id": "1jOWp6ubs5H4CPx-CRSwhRoCTXbfTmzAy",
+    "bytes": 242196,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image9.png",
+    "px": [
+     489,
+     431
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 12,
+     "to_row": 12,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 13,
+  "seq": "14",
+  "model": "SLOSN-6410",
+  "name_cn": "三丽鸥家族系列收纳箱-凯蒂猫浅粉",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image10.png",
+    "drive_id": "1T5bcjbpSmMKhdTid5pr0V0GYW2Qg-ogV",
+    "bytes": 235260,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image10.png",
+    "px": [
+     526,
+     437
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 13,
+     "to_row": 13,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 14,
+  "seq": "15",
+  "model": "SLOSN-6412",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty豹纹",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image14.png",
+    "drive_id": "1VJo154lO47h60C2zUfC_3Ewv4OyCkkPN",
+    "bytes": 26236,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image14.png",
+    "px": [
+     119,
+     100
+    ],
+    "kind": "제품 사진(썸네일, 저해상)",
+    "anchor": {
+     "from_row": 14,
+     "to_row": 14,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 15,
+  "seq": "16",
+  "model": "SLOSN-6415",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty豹纹全身",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image12.png",
+    "drive_id": "1ImVTws2r7vNqAPNT03eRF6haOdotOw_r",
+    "bytes": 427460,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image12.png",
+    "px": [
+     605,
+     542
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 15,
+     "to_row": 15,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 16,
+  "seq": "17",
+  "model": "SLOSN-6413",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty粉色豹纹",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image13.png",
+    "drive_id": "1HfROVsxXI8RKHxKmgkCi5vSghEa43KnM",
+    "bytes": 24043,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image13.png",
+    "px": [
+     122,
+     115
+    ],
+    "kind": "제품 사진(썸네일, 저해상)",
+    "anchor": {
+     "from_row": 16,
+     "to_row": 16,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 17,
+  "seq": "33",
+  "model": "LBXXSN-6466",
+  "name_cn": "蜡笔小新首饰盒-大号紫色",
+  "spec": null,
+  "size_class": "大号(품명 표기)",
+  "pack": "10/箱",
+  "packaging": "单个薄膜袋+彩盒",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image15.png",
+    "drive_id": "1TeIbCpqlbF0npWekZ3INLvZssOuRX_yx",
+    "bytes": 2314540,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image15.png",
+    "px": [
+     1728,
+     1938
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 17,
+     "to_row": 17,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 18,
+  "seq": "34",
+  "model": "LBXXSN-6467",
+  "name_cn": "蜡笔小新首饰盒-大号白色",
+  "spec": null,
+  "size_class": "大号(품명 표기)",
+  "pack": "10/箱",
+  "packaging": "单个薄膜袋+彩盒",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image18.png",
+    "drive_id": "1ZfjPoifeNz8Taytm82h99SNclGYZkV0x",
+    "bytes": 1797928,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image18.png",
+    "px": [
+     1728,
+     1716
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 18,
+     "to_row": 18,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 19,
+  "seq": "35",
+  "model": "LBXXSN-6468",
+  "name_cn": "蜡笔小新首饰盒-大号绿色",
+  "spec": null,
+  "size_class": "大号(품명 표기)",
+  "pack": "10/箱",
+  "packaging": "单个薄膜袋+彩盒",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image16.png",
+    "drive_id": "1da_vMHlQTKkcsYGK7gaupMXsWxIWTKMm",
+    "bytes": 877406,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image16.png",
+    "px": [
+     1280,
+     1491
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 19,
+     "to_row": 19,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_수납함",
+  "sheet": "包袋、眼罩、垃圾袋货盘",
+  "row": 20,
+  "seq": "37",
+  "model": "SLOSNX-6488",
+  "name_cn": "三丽鸥家族系列收纳箱-HelloKitty款复古蓝白",
+  "spec": null,
+  "size_class": null,
+  "pack": "10/箱",
+  "packaging": "单个opp袋+吊牌",
+  "price": 30.8,
+  "price_note": "不含税运价格(세금·운임 불포함가)",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 그림 속 캐릭터·색이 품명과 일치)",
+  "images": [
+   {
+    "file": "image17.png",
+    "drive_id": "1sQNWbJwWuQtTI34YVFpFTQOLdmuTbttA",
+    "bytes": 2037259,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/storage/image17.png",
+    "px": [
+     1686,
+     1772
+    ],
+    "kind": "제품 사진",
+    "anchor": {
+     "from_row": 20,
+     "to_row": 20,
+     "col": 2
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 3,
+  "model": "S6012",
+  "name_cn": "三丽鸥甜酷系列3000ML",
+  "spec": "3000ml",
+  "pack": "48",
+  "price": 22.8,
+  "price_note": "注水内胆价格",
+  "remark": null,
+  "barcode": null,
+  "pairing": "앵커 위치로 확정(그림 안에 품번 표기는 없음)",
+  "images": [
+   {
+    "file": "image27.png",
+    "drive_id": "1IyffBPY-eRSXioliAg3gqwY5178-9j8o",
+    "bytes": 76504,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image27.png",
+    "px": [
+     474,
+     864
+    ],
+    "kind": "불명(디자인 도안 그림, 실물 사진 아님)",
+    "anchor": {
+     "from_row": 3,
+     "to_row": 3,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 4,
+  "model": "S9591",
+  "name_cn": "甜酷黑莓系列拎手款电暖袋",
+  "spec": "套袋款",
+  "pack": "20",
+  "price": 26.9,
+  "price_note": "注水内胆价格",
+  "remark": "换注水内胆 OPP袋包装",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 型号 일치)",
+  "images": [
+   {
+    "file": "image28.png",
+    "drive_id": "1TrNJdkiv3l4twjOEEHLH-WpXvG8Jszuj",
+    "bytes": 489908,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image28.png",
+    "px": [
+     572,
+     572
+    ],
+    "kind": "포스터(모델 인물 포함, 품번 인쇄)",
+    "anchor": {
+     "from_row": 4,
+     "to_row": 4,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 5,
+  "model": "S9592",
+  "name_cn": "甜酷黑莓系列电暖袋",
+  "spec": "套袋款",
+  "pack": "20",
+  "price": 23.9,
+  "price_note": "注水内胆价格",
+  "remark": "换注水内胆 OPP袋包装",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 型号 일치)",
+  "images": [
+   {
+    "file": "image29.png",
+    "drive_id": "1iuTwF9s7bT5pjwB7AIWGOCGlRtRnTsx-",
+    "bytes": 512688,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image29.png",
+    "px": [
+     598,
+     597
+    ],
+    "kind": "포스터(모델 인물 포함, 품번 인쇄)",
+    "anchor": {
+     "from_row": 5,
+     "to_row": 5,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 6,
+  "model": "S9600",
+  "name_cn": "甜心千鸟格电暖袋",
+  "spec": "套袋款",
+  "pack": "20",
+  "price": 24.9,
+  "price_note": "注水内胆价格",
+  "remark": "换注水内胆 OPP袋包装",
+  "barcode": null,
+  "pairing": "앵커 위치로 확정(그림 안에 품번 표기는 없음)",
+  "images": [
+   {
+    "file": "image30.png",
+    "drive_id": "1OflfaYzBGO2MJzZ1eXjBY9JpRdont3BT",
+    "bytes": 70677,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image30.png",
+    "px": [
+     206,
+     209
+    ],
+    "kind": "제품 사진(모델 인물이 들고 있는 컷, 저해상)",
+    "anchor": {
+     "from_row": 6,
+     "to_row": 6,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 7,
+  "model": "S9601",
+  "name_cn": "棕巧甜心系列电暖袋",
+  "spec": "套袋款",
+  "pack": "20",
+  "price": 24.9,
+  "price_note": "注水内胆价格",
+  "remark": "换注水内胆 OPP袋包装",
+  "barcode": null,
+  "pairing": "앵커 위치로 확정(그림 안에 품번 표기는 없음)",
+  "images": [
+   {
+    "file": "image31.png",
+    "drive_id": "1Bx-a-RiNXfKr25go-y42NuZGELuXrmkf",
+    "bytes": 89236,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image31.png",
+    "px": [
+     260,
+     221
+    ],
+    "kind": "제품 사진(모델 인물이 들고 있는 컷, 저해상)",
+    "anchor": {
+     "from_row": 7,
+     "to_row": 7,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 8,
+  "model": "S9613",
+  "name_cn": "棕巧甜心拎手款电暖袋",
+  "spec": "套袋款",
+  "pack": "20",
+  "price": 26.2,
+  "price_note": "注水内胆价格",
+  "remark": "换注水内胆 OPP袋包装",
+  "barcode": null,
+  "pairing": "확정(앵커 행 일치 + 포스터에 인쇄된 型号 일치)",
+  "images": [
+   {
+    "file": "image32.png",
+    "drive_id": "1cPNZhlxGRZtNMNH6mln2R7dXMKLPqKNw",
+    "bytes": 482666,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image32.png",
+    "px": [
+     583,
+     584
+    ],
+    "kind": "포스터(모델 인물 포함, 품번 인쇄)",
+    "anchor": {
+     "from_row": 8,
+     "to_row": 8,
+     "col": 3
+    }
+   }
+  ]
+ },
+ {
+  "folder": "사진_슬리퍼물주머니",
+  "sheet": "电暖袋报价单",
+  "row": 2,
+  "model": null,
+  "name_cn": "注水内胆 / 充电内胆 (I·J열 머리글 아래 부속 그림)",
+  "spec": null,
+  "pack": null,
+  "price": null,
+  "barcode": null,
+  "pairing": "앵커 열(I=注水内胆, J=充电内胆)로 확정. 특정 품번에 딸린 그림은 아님",
+  "images": [
+   {
+    "file": "image33.png",
+    "drive_id": "1D84ALNCcjNy-5Da4IG6XP1gWfvxO4V4U",
+    "bytes": 1023650,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image33.png",
+    "px": [
+     1203,
+     762
+    ],
+    "kind": "부속 사진(注水内胆 실물)",
+    "anchor": {
+     "from_row": 2,
+     "to_row": 3,
+     "col": 8
+    }
+   },
+   {
+    "file": "image34.png",
+    "drive_id": "1OAEOhbq5YrfrbWgimQQcovuNvIe75CZF",
+    "bytes": 1575010,
+    "local": "/tmp/claude-0/-home-user-sellertool/e18ac7a2-2094-5cbb-a1f5-932ab255b4fc/scratchpad/big_xl/img/slipper/image34.png",
+    "px": [
+     1290,
+     904
+    ],
+    "kind": "부속 사진(充电内胆 실물)",
+    "anchor": {
+     "from_row": 2,
+     "to_row": 3,
+     "col": 9
+    }
+   }
+  ]
+ }
+]
