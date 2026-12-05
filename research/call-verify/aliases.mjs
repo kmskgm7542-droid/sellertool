@@ -16,6 +16,7 @@ const EXTRACT_STATE = path.join(DATA, 'extract_state.json');
 export const DEFAULT_ALIASES = {
   ICTK: '아이씨티케이',
   LK3: 'LK삼양',
+  VM: '브이엠', // 방송에서 '브이엠'을 영문 VM 으로 부름(12/4 방송 9회, 건강검진 못 알아본 이름)
   'LK 3': 'LK삼양',
   엑시스로보틱스: '액시스로보틱스',
   '엑시스 로보틱스': '액시스로보틱스',
