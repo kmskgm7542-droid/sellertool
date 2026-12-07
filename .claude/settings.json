@@ -7,11 +7,27 @@
       "Bash(git commit *)",
       "Bash(git add *)",
       "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(gh api *)",
+      "Bash(node *)",
+      "Bash(python3 *)",
+      "Bash(cd *)",
+      "Bash(curl -s --max-time * https://api.upbit.com/*)",
       "Bash(.venv/bin/python -m pytest *)",
       "Bash(./.venv/bin/python -m pytest *)",
       "mcp__Claude_Code_Remote__send_later",
       "mcp__Claude_Code_Remote__update_trigger",
-      "mcp__Claude_Code_Remote__list_triggers"
+      "mcp__Claude_Code_Remote__list_triggers",
+      "mcp__Claude_Code_Remote__get_trigger",
+      "mcp__Google_Drive__search_files",
+      "mcp__Google_Drive__read_file_content",
+      "mcp__Google_Drive__download_file_content",
+      "mcp__Google_Drive__get_file_metadata",
+      "mcp__Google_Drive__create_file",
+      "mcp__Google_Drive__update_file"
     ]
   }
 }
