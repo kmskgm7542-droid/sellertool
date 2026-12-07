@@ -334,6 +334,12 @@ const N = 24 * 20;
 }
 
 {
+  // 12/7: '설명드렸고'·'안착'이 종목명으로 잡혀 종목코드 없음 경보(가상 종목)
+  ok(parseCalls('#가나제약 오전에 매수자리 설명드렸고 지금 8300원 매수시 6%손절입니다 7800원 1시간종가 컷잡고', RULES)[0].name === '가나제약', '"설명드렸고"는 종목명 아님 → 해시태그');
+  ok(parseCalls('#가나전자 안착 7000원 매수 6500 손절 목표 8000', RULES)[0].name === '가나전자', '"안착"은 종목명 아님 → 해시태그');
+}
+
+{
   const { evaluate } = await import('./watchlist.mjs');
   const it = { name: '가나', targets: [14000] };
   ok(evaluate(it, 13400).some((c) => c.key === 'near-tp:14000') && !evaluate(it, 13200).length && evaluate(it, 14000).some((c) => c.key === 'tp:14000') && !evaluate(it, 14000).some((c) => c.key === 'near-tp:14000'), '관심종목: 목표가 5% 이내 접근 알림 · 도달하면 도달 알림만');
