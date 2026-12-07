@@ -32,7 +32,16 @@
       "mcp__Notion__notion-create-pages",
       "mcp__Notion__notion-update-view",
       "mcp__Notion__notion-create-view",
-      "mcp__Notion__notion-update-data-source"
+      "mcp__Notion__notion-update-data-source",
+      "Edit",
+      "Write",
+      "Bash(git merge *)",
+      "Bash(git branch *)",
+      "Bash(git show *)",
+      "Bash(curl -s --max-time * https://m.stock.naver.com/*)",
+      "mcp__Google_Drive__list_recent_files",
+      "mcp__Claude_Code_Remote__get_session",
+      "mcp__Claude_Code_Remote__get_environment"
     ]
   }
 }
