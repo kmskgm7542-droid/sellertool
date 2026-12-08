@@ -198,8 +198,10 @@ export function parseCalls(text, rules) {
         ? cand
         : null;
     };
-    let name = null;
-    for (let j = before.length - 1; j >= 0 && j >= before.length - 3; j--) {
+    // 알림방 글은 '#종목'으로 종목을 표시한다 → 이 콜 구간 앞에 해시태그가 있으면 그것이 종목명(12/8 '못잡은사람'·'방송중설명'·'대응' 오인식)
+    let name = [...preText.matchAll(/#([^\s#]+)/g)].map((m) => m[1]).filter((t) => !/^(?:\d*마감)?시황$|^시가$|^굿모닝/.test(t)).pop() ?? null; // 콜 바로 앞(가장 가까운) 해시태그
+    if (name) name = strip(name);
+    if (!name) for (let j = before.length - 1; j >= 0 && j >= before.length - 3; j--) {
       // 바로 앞 단어는 한 글자 종목명("넴")도 허용, 그 앞 단어는 두 글자 이상만
       name = isName(before[j], j === before.length - 1 ? 1 : 2);
       if (name) break;
