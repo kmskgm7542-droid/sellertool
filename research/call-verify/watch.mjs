@@ -49,7 +49,18 @@ export async function fetchPrices(items) {
   if (coins.length) {
     try {
       for (const t of await getJson(`https://api.upbit.com/v1/ticker?markets=${coins.join(',')}`)) out[`UPBIT:${t.market}`] = t.trade_price;
-    } catch (e) { log(`업비트 시세 실패: ${e.message}`); }
+    } catch (e) {
+      // 묶음 요청은 한 종목만 상장폐지돼도 통째로 404 → 코인 알림 전부 멈춤(12/9 클리어풀 KRW-CPOOL). 하나씩 다시 부른다
+      log(`업비트 시세 묶음 실패(${e.message}) → 종목별 재시도`);
+      const gone = [];
+      for (const c of coins) {
+        try {
+          const [t] = await getJson(`https://api.upbit.com/v1/ticker?markets=${c}`);
+          if (t) out[`UPBIT:${t.market}`] = t.trade_price;
+        } catch (e2) { if (/404/.test(e2.message)) gone.push(c); else log(`업비트 시세 실패 ${c}: ${e2.message}`); }
+      }
+      if (gone.length) log(`업비트에 없는 종목(상장폐지·거래종료 추정): ${gone.join(', ')} — "관심 삭제 종목"으로 정리하세요`);
+    }
   }
   for (const code of new Set(items.filter((x) => x.market === 'KRX').map((x) => x.symbol))) {
     try {
