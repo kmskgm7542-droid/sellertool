@@ -50,16 +50,15 @@ export async function fetchPrices(items) {
     try {
       for (const t of await getJson(`https://api.upbit.com/v1/ticker?markets=${coins.join(',')}`)) out[`UPBIT:${t.market}`] = t.trade_price;
     } catch (e) {
-      // 묶음 요청은 한 종목만 상장폐지돼도 통째로 404 → 코인 알림 전부 멈춤(12/9 클리어풀 KRW-CPOOL). 하나씩 다시 부른다
-      log(`업비트 시세 묶음 실패(${e.message}) → 종목별 재시도`);
-      const gone = [];
-      for (const c of coins) {
-        try {
-          const [t] = await getJson(`https://api.upbit.com/v1/ticker?markets=${c}`);
-          if (t) out[`UPBIT:${t.market}`] = t.trade_price;
-        } catch (e2) { if (/404/.test(e2.message)) gone.push(c); else log(`업비트 시세 실패 ${c}: ${e2.message}`); }
-      }
-      if (gone.length) log(`업비트에 없는 종목(상장폐지·거래종료 추정): ${gone.join(', ')} — "관심 삭제 종목"으로 정리하세요`);
+      // 묶음 요청은 한 종목만 상장폐지돼도 통째로 404 → 코인 알림 전부 멈춤(12/9 클리어풀 KRW-CPOOL).
+      // 종목별로 부르면 429(요청 과다)에 걸리므로(12/10), 업비트 종목 목록으로 없는 것만 빼고 다시 한 번에 부른다
+      try {
+        const listed = new Set((await getJson('https://api.upbit.com/v1/market/all')).map((m) => m.market));
+        const ok = coins.filter((c) => listed.has(c));
+        const gone = coins.filter((c) => !listed.has(c));
+        if (gone.length) log(`업비트에 없는 종목(상장폐지·거래종료 추정): ${gone.join(', ')} — "관심 삭제 종목"으로 정리하세요`);
+        if (ok.length) for (const t of await getJson(`https://api.upbit.com/v1/ticker?markets=${ok.join(',')}`)) out[`UPBIT:${t.market}`] = t.trade_price;
+      } catch (e2) { log(`업비트 시세 재시도 실패: ${e2.message}`); }
     }
   }
   for (const code of new Set(items.filter((x) => x.market === 'KRX').map((x) => x.symbol))) {
