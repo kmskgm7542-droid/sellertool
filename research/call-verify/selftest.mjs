@@ -1,7 +1,7 @@
 // 자체 검증 — 가상의 종목명·가격으로 파서와 시뮬레이터 규칙을 확인한다(실제 콜 원문 사용 금지).
 //   node selftest.mjs
 import { RULES, COSTS, CRITERIA } from './config.mjs';
-import { parseCall, parseCalls, simulate, stats, HOUR, normalizePrices } from './lib.mjs';
+import { parseCall, parseCalls, simulate, stats, dedupeCalls, HOUR, normalizePrices } from './lib.mjs';
 
 let fail = 0;
 const ok = (cond, msg) => {
@@ -169,6 +169,12 @@ const N = 24 * 20;
   ok(late.status === 'FILLED' && late.mode === 'MARKET' && late.pf === 1030 && late.tFill === T1 + 4 * D, '일봉·장 마감 후 현재가 매수 → 다음 날 시가 체결');
   const early = simulate({ ...call, tPost: T1 + 3 * D + 14 * 3600 }, bars, D, RULES, zero); // 14:00 KST
   ok(early.mode === 'MARKET_CLOSE' && early.pf === 1020, '일봉·장중 현재가 매수 → 당일 종가 체결(기존 규칙 유지)');
+  // 12/14 대표 지시: 사진·글에 현재가(매수가)가 적혀 있으면 그 가격에 체결(그날 범위 995~1050 안)
+  const stated = simulate({ ...call, entryMode: 'PRICE', entry: 1005, tPost: T1 + 3 * D + 14 * 3600 }, bars, D, RULES, zero);
+  ok(stated.status === 'FILLED' && stated.pf === 1005 && stated.mode !== 'MARKET_CLOSE', '일봉·장중 + 적힌 현재가 → 그 가격에 체결');
+  // 같은 콜 두 번(손절 같고 이틀 이내) → 나중 것만
+  const dd = dedupeCalls([{ id: 'a', market: 'UPBIT', symbol: 'KRW-X', sl: 63.4, tPost: 1000 }, { id: 'b', market: 'UPBIT', symbol: 'KRW-X', sl: 63.4, tPost: 5000 }, { id: 'c', market: 'UPBIT', symbol: 'KRW-X', sl: 50, tPost: 6000 }]);
+  ok(dd.calls.map((c) => c.id).join() === 'b,c' && dd.dropped[0].id === 'a', '같은 콜 중복 → 나중 것만 남김');
   // 마감 후 지정가: 기준가는 그날 종가(1020) → 1000 은 아래(LIMIT). 다음 날 저가 1025 미도달, 그다음 날 저가 990 → 체결
   const lim = simulate({ ...call, entryMode: 'PRICE', entry: 1000, tPost: T1 + 3 * D + 16 * 3600 }, bars, D, RULES, zero);
   ok(lim.mode === 'LIMIT' && lim.pf === 1000 && lim.tFill === T1 + 5 * D, '일봉·장 마감 후 지정가 → 기준가는 그날 종가, 이틀 뒤 체결');
