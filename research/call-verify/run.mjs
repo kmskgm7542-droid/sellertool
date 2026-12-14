@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES, COSTS, CRITERIA } from './config.mjs';
-import { parseCalls, simulate, stats, DAY, HOUR } from './lib.mjs';
+import { parseCalls, simulate, stats, dedupeCalls, DAY, HOUR } from './lib.mjs';
 import { upbitMarkets, upbitHourly, naverDaily } from './fetch.mjs';
 import { loadUserAliases } from './aliases.mjs';
 
@@ -305,8 +305,10 @@ function renderStats(title, s) {
 
 function cmdSim() {
   const calls = loadLedger();
-  const usable = calls.filter((c) => c.ok);
-  const excluded = calls.length - usable.length;
+  const { calls: deduped, dropped } = dedupeCalls(calls.filter((c) => c.ok));
+  if (dropped.length) console.log(`같은 콜 중복 ${dropped.length}건은 나중 것만 씁니다: ${dropped.map((c) => `${c.tPostKst} ${c.name}`).join(', ')}`);
+  const usable = deduped;
+  const excluded = calls.length - usable.length - dropped.length;
   const runs = [
     ['A안 — 처음 제시된 목표가·손절가를 그대로 적용', {}],
     ['B안(비교) — 1차 목표 도달 후 손절가를 진입가로 이동', { breakevenAfterTp1: true }],

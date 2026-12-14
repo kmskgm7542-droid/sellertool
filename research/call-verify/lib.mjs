@@ -230,6 +230,16 @@ export function parseCall(text, rules) {
   return parseCalls(text, rules)[0];
 }
 
+// 같은 콜이 여러 경로(알림방 글·사진 판독 수신함·방송)로 두 번 들어오면 나중에 들어온 것 하나만 쓴다(대표 지시 12/14).
+// 같은 콜 = 같은 시장·종목, 손절가 차이 0.5% 이내, 게시 시각 2일 이내.
+export function dedupeCalls(calls) {
+  const sorted = [...calls].sort((a, b) => a.tPost - b.tPost);
+  const keep = sorted.filter((c, i) => !(c.symbol && sorted.slice(i + 1).some((d) =>
+    d.market === c.market && d.symbol === c.symbol && Math.abs(d.sl - c.sl) <= Math.abs(c.sl) * 0.005 && d.tPost - c.tPost <= 2 * 86400)));
+  const dropped = sorted.filter((c) => !keep.includes(c));
+  return { calls: calls.filter((c) => keep.includes(c)), dropped };
+}
+
 // ─────────────────────── 시뮬레이터 ───────────────────────
 // bars: [[t, o, h, l, c], ...] 시간 오름차순, t = 봉 시작 유닉스초(UTC)
 // call: { tPost, entryMode, entry, sl, tps[{price,weight}], horizonDays, stopBasis, stopHours }
@@ -269,13 +279,15 @@ export function simulate(call, bars, barSec, rules, cost, opts = {}) {
     const b = bars[prev + 1];
     if (b[0] <= call.tPost && call.tPost < b[0] + barSec) {
       j = prev + 1;
-      pf = b[4];
-      closeFill = true;
+      // 사진·글에 적힌 현재가(매수가)가 있고 그날 가격 범위 안이면 그 가격에 체결(대표 지시 12/14). 없으면 그날 종가
+      const stated = call.entryMode === 'PRICE' && call.entry >= b[3] && call.entry <= b[2];
+      pf = stated ? call.entry : b[4];
+      closeFill = !stated;
     }
   }
   for (let i = afterClose ? dayIdx + 1 : i0; j < 0 && i < bars.length && bars[i][0] < entryDeadline; i++) {
     const [, o, h, l] = bars[i];
-    if (mode === 'MARKET') { j = i; pf = o; break; }
+    if (mode === 'MARKET') { j = i; pf = call.entryMode === 'PRICE' && call.entry >= l && call.entry <= h ? call.entry : o; break; } // 적힌 현재가가 봉 범위 안이면 그 가격
     if (mode === 'LIMIT' && l <= call.entry) { j = i; pf = Math.min(o, call.entry); break; }
     if (mode === 'BREAKOUT' && h >= call.entry) { j = i; pf = Math.max(o, call.entry); break; }
   }
