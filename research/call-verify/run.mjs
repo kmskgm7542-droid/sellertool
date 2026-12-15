@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES, COSTS, CRITERIA } from './config.mjs';
-import { parseCalls, simulate, stats, dedupeCalls, DAY, HOUR } from './lib.mjs';
+import { parseCalls, simulate, stats, dedupeCalls, farStopLoss, DAY, HOUR } from './lib.mjs';
 import { upbitMarkets, upbitHourly, naverDaily } from './fetch.mjs';
 import { loadUserAliases } from './aliases.mjs';
 
@@ -305,7 +305,9 @@ function renderStats(title, s) {
 
 function cmdSim() {
   const calls = loadLedger();
-  const { calls: deduped, dropped } = dedupeCalls(calls.filter((c) => c.ok));
+  const far = calls.filter((c) => c.ok && farStopLoss(c));
+  if (far.length) console.log(`손절가가 진입가의 절반 아래라 오인으로 보고 뺀 ${far.length}건: ${far.map((c) => `${c.tPostKst} ${c.name} 진입 ${c.entry} 손절 ${c.sl}`).join(', ')}`);
+  const { calls: deduped, dropped } = dedupeCalls(calls.filter((c) => c.ok && !farStopLoss(c)));
   if (dropped.length) console.log(`같은 콜 중복 ${dropped.length}건은 나중 것만 씁니다: ${dropped.map((c) => `${c.tPostKst} ${c.name}`).join(', ')}`);
   const usable = deduped;
   const excluded = calls.length - usable.length - dropped.length;

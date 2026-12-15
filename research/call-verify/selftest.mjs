@@ -363,5 +363,11 @@ const N = 24 * 20;
   ok(k(102).includes('near-buy') && k(125).includes('near-tp:130'), '관심종목: 매수가 3%·목표가 5% 이내 접근 알림');
 }
 
+{
+  const { farStopLoss } = await import('./lib.mjs');
+  const p = parseCall('삼성전자 18만원 매수 관점 🎯 삼익제약 (일봉) 오늘 저가 7310원 이탈 시 손절 목표 170만원', RULES);
+  ok(farStopLoss({ entry: 180000, sl: 7310 }) && !farStopLoss({ entry: 7400, sl: 7200 }) && !farStopLoss({ entry: null, sl: 7200 }) && (!p || !p.ok), 'v40: 손절가가 진입가 절반 아래면 다른 종목 숫자 오인으로 보고 제외');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);
