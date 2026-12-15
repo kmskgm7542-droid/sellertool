@@ -161,9 +161,11 @@ function finishCall(seg, entryMode, entry, entryRange, name, rules, whole, pre =
   flags.push(...hz.flags, ...sb.flags);
   if (/(불|달러|\$)/.test(seg)) flags.push('달러 표시(미지원)');
   if (entry != null && sl != null && sl >= entry) flags.push('손절가가 진입가 이상');
+  const farStop = farStopLoss({ entry, sl });
+  if (farStop) flags.push('손절가가 진입가의 절반 아래(다른 종목 숫자 오인 추정)');
   if (!name) flags.push('종목명 없음');
 
-  const ok = entryMode != null && sl != null && tps.length > 0 && !(entry != null && sl >= entry) && !/(불|달러|\$)/.test(seg);
+  const ok = entryMode != null && sl != null && tps.length > 0 && !(entry != null && sl >= entry) && !farStop && !/(불|달러|\$)/.test(seg);
   return { ok, name, entryMode, entry, sl, tps, horizonDays: hz.days, stopBasis: sb.basis, stopHours: sb.hours, flags, segment: seg };
 }
 
@@ -228,6 +230,12 @@ export function parseCalls(text, rules) {
 
 export function parseCall(text, rules) {
   return parseCalls(text, rules)[0];
+}
+
+// 손절가가 진입가의 절반 아래면 한 글에 여러 종목이 있을 때 다른 종목 숫자를 잘못 붙인 것으로 본다
+// (12/10 알림방 글: 삼성전자 18만 매수에 삼익제약 손절 7,310원이 붙어 검증에 들어감). 실제 콜 손절은 보통 -2~-15%.
+export function farStopLoss({ entry, sl }) {
+  return entry != null && sl != null && Number.isFinite(entry) && Number.isFinite(sl) && entry > 0 && sl > 0 && sl < entry * 0.5;
 }
 
 // 같은 콜이 여러 경로(알림방 글·사진 판독 수신함·방송)로 두 번 들어오면 나중에 들어온 것 하나만 쓴다(대표 지시 12/14).
