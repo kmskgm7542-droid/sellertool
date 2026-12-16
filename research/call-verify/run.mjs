@@ -199,7 +199,9 @@ function cmdMerge() {
   const known = new Set(ledger.map((r) => r.id));
   // 사람이 사진을 보고 적은 행과 같은 콜(같은 종목·같은 손절가·이틀 이내)은 중복으로 본다
   const day = (r) => Math.floor(Number(r.t_post_unix || 0) / DAY);
-  const isDup = (r) => ledger.some((k) => (k.symbol || k.name) === (r.symbol || r.name) && k.sl === r.sl && Math.abs(day(k) - day(r)) <= 2);
+  // 단, 기존 행이 검증에 못 쓰는 행(ok≠1, 예: 목표가 없는 첫 글)이면 중복으로 보지 않는다
+  // — 12/15 알림방 칼데라(목표 없음) 때문에 12/16 게시판 칼데라 64/61/90 완전한 콜이 버려졌다.
+  const isDup = (r) => ledger.some((k) => k.ok === '1' && (k.symbol || k.name) === (r.symbol || r.name) && k.sl === r.sl && Math.abs(day(k) - day(r)) <= 2);
   const added = [];
   let resolved = 0;
   for (const r of draft) {
