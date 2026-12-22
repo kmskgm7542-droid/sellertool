@@ -240,10 +240,15 @@ export function farStopLoss({ entry, sl }) {
 
 // 같은 콜이 여러 경로(알림방 글·사진 판독 수신함·방송)로 두 번 들어오면 나중에 들어온 것 하나만 쓴다(대표 지시 12/14).
 // 같은 콜 = 같은 시장·종목, 손절가 차이 0.5% 이내, 게시 시각 2일 이내.
+const tp1 = (c) => { const t = c.tps?.[0]; return t == null ? null : typeof t === 'number' ? t : t.price; };
+const sameTp1 = (a, b) => { const x = tp1(a), y = tp1(b); return x != null && y != null && Math.abs(x - y) <= Math.abs(x) * 0.01; };
 export function dedupeCalls(calls) {
   const sorted = [...calls].sort((a, b) => a.tPost - b.tPost);
   const keep = sorted.filter((c, i) => !(c.symbol && sorted.slice(i + 1).some((d) =>
-    d.market === c.market && d.symbol === c.symbol && Math.abs(d.sl - c.sl) <= Math.abs(c.sl) * 0.005 && d.tPost - c.tPost <= 2 * 86400)));
+    d.market === c.market && d.symbol === c.symbol && (
+      (Math.abs(d.sl - c.sl) <= Math.abs(c.sl) * 0.005 && d.tPost - c.tPost <= 2 * 86400) ||
+      // 같은 날 같은 목표가로 다시 올린 글(손절 기준만 조금 다름: 12/22 레몬헬스케어 시간봉 2350 ↔ 일봉 2380)
+      (Math.abs(d.sl - c.sl) <= Math.abs(c.sl) * 0.03 && d.tPost - c.tPost <= 86400 && sameTp1(c, d))))));
   const dropped = sorted.filter((c) => !keep.includes(c));
   return { calls: calls.filter((c) => keep.includes(c)), dropped };
 }
