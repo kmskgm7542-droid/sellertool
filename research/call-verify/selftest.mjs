@@ -369,5 +369,10 @@ const N = 24 * 20;
   ok(farStopLoss({ entry: 180000, sl: 7310 }) && !farStopLoss({ entry: 7400, sl: 7200 }) && !farStopLoss({ entry: null, sl: 7200 }) && (!p || !p.ok), 'v40: 손절가가 진입가 절반 아래면 다른 종목 숫자 오인으로 보고 제외');
 }
 
+{
+  const d = dedupeCalls([{ id: 'a', market: 'KRX', symbol: '365660', sl: 2350, tps: [{ price: 3800 }], tPost: 1000 }, { id: 'b', market: 'KRX', symbol: '365660', sl: 2380, tps: [{ price: 3800 }], tPost: 2500 }, { id: 'c', market: 'KRX', symbol: '365660', sl: 2500, tps: [{ price: 5000 }], tPost: 3000 }]);
+  ok(d.calls.map((c) => c.id).join() === 'b,c' && d.dropped.map((c) => c.id).join() === 'a', 'v45: 같은 날 같은 목표가·손절 3% 이내 재게시는 나중 것만');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);
