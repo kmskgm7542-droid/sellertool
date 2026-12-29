@@ -172,6 +172,9 @@ function finishCall(seg, entryMode, entry, entryRange, name, rules, whole, pre =
 // 해시태그 종목명 — '#시황'·'#1204마감시황' 같은 머리 태그는 건너뛴다(12/4 브이엠 글이 '시황'으로 잡혀 종목코드 없음 경보)
 const firstTag = (src) => [...src.matchAll(/#([^\s#]+)/g)].map((m) => m[1]).find((t) => !/^(?:\d*마감)?시황$|^시가$|^굿모닝/.test(t)) ?? null;
 
+export const PULLBACK_FLAG = '눌림 매수(지정가)';
+const PULLBACK_RE = /눌림|눌리면|눌렸을\s*때|눌러\s*주면|내려오면/;
+
 // 한 글에 여러 종목의 콜이 있을 수 있다 → "매수" 앵커마다 하나의 콜로 자른다
 export function parseCalls(text, rules) {
   const src = normalizePrices(text).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -223,7 +226,10 @@ export function parseCalls(text, rules) {
       } else entry = p1;
     } else entryMode = 'MARKET';
     const seg = src.slice(a.index + a[0].length, segEnd);
-    calls.push(finishCall(seg, entryMode, entry, range, name, rules, src, preText));
+    const c = finishCall(seg, entryMode, entry, range, name, rules, src, preText);
+    // "눌림 9520 매수" "눌리면 9520 매수"처럼 내려와야 사는 콜 → 지정가로만 체결(12/22 켄코아: 안 내려왔는데 돌파 체결로 +8.5R 잡힘)
+    if (entryMode === 'PRICE' && PULLBACK_RE.test(preText.slice(-14) + a[0] + seg.slice(0, 8))) c.flags.push(PULLBACK_FLAG);
+    calls.push(c);
   }
   return calls;
 }
@@ -281,6 +287,8 @@ export function simulate(call, bars, barSec, rules, cost, opts = {}) {
   if (call.entryMode === 'PRICE') {
     const d = (call.entry - pPost) / pPost;
     if (Math.abs(d) > rules.nearPct) mode = d < 0 ? 'LIMIT' : 'BREAKOUT';
+    // 눌림 매수 콜은 기준가가 매수가보다 낮게 보여도(일봉 자료의 전일 종가 등) 돌파가 아니라 지정가로 기다린다
+    if (mode === 'BREAKOUT' && call.pullback) mode = 'LIMIT';
   }
 
   const entryDeadline = call.tPost + rules.entryWindowDays * DAY;
