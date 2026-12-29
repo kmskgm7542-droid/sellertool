@@ -374,5 +374,21 @@ const N = 24 * 20;
   ok(d.calls.map((c) => c.id).join() === 'b,c' && d.dropped.map((c) => c.id).join() === 'a', 'v45: 같은 날 같은 목표가·손절 3% 이내 재게시는 나중 것만');
 }
 
+{
+  // v46: 눌림 매수 콜 — 가격이 매수가 위에서 놀면 미체결, 내려오면 지정가 체결. 표시가 없으면 종전대로 돌파 체결
+  const { PULLBACK_FLAG } = await import('./lib.mjs');
+  const p = parseCall('가상항공 눌림 9520 매수 손절 9400 1시간 종가 이탈 목표 10900 기간 4주', RULES);
+  const q = parseCall('가상항공 9520 매수 손절 9400 목표 10900 기간 4주', RULES);
+  const r = parseCall('가상항공 눌리면 9520 매수 손절 9400 목표 10900', RULES);
+  ok(p.ok && p.name === '가상항공' && p.entry === 9520 && p.flags.includes(PULLBACK_FLAG) && !q.flags.includes(PULLBACK_FLAG) && r.flags.includes(PULLBACK_FLAG), 'v46: 눌림 매수 표시(눌림 N 매수 / 눌리면 N 매수)');
+  const c = (over) => call({ entry: 1000, sl: 980, tps: [{ price: 1300, weight: 1 }], ...over });
+  const up = mk(N, (i) => (i < 10 ? [950, 950, 950, 950] : [1030, 1100, 1020, 1090])); // 기준가 950 → 콜 뒤로는 1020 위에서만 거래
+  const a = simulate(c({ pullback: true }), up, HOUR, RULES, zero);
+  const b = simulate(c({}), up, HOUR, RULES, zero);
+  const dn = mk(N, (i) => (i < 10 ? [950, 950, 950, 950] : i === 14 ? [1030, 1030, 995, 1010] : [1030, 1100, 1020, 1090]));
+  const d = simulate(c({ pullback: true }), dn, HOUR, RULES, zero);
+  ok(a.status === 'UNFILLED' && b.status === 'FILLED' && b.mode === 'BREAKOUT' && d.status === 'FILLED' && d.mode === 'LIMIT' && d.pf === 1000, 'v46: 눌림 매수는 내려와야 체결(안 내려오면 미체결)');
+}
+
 console.log(fail ? `\n실패 ${fail}건` : '\n전부 통과');
 process.exit(fail ? 1 : 0);

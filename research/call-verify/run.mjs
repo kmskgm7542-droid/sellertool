@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES, COSTS, CRITERIA } from './config.mjs';
-import { parseCalls, simulate, stats, dedupeCalls, farStopLoss, DAY, HOUR } from './lib.mjs';
+import { parseCalls, simulate, stats, dedupeCalls, farStopLoss, PULLBACK_FLAG, DAY, HOUR } from './lib.mjs';
 import { upbitMarkets, upbitHourly, naverDaily } from './fetch.mjs';
 import { loadUserAliases } from './aliases.mjs';
 
@@ -245,6 +245,7 @@ function loadLedger() {
     horizonDays: Number(r.horizon_days),
     stopBasis: r.stop_basis || 'TOUCH',
     stopHours: r.stop_hours === '' ? null : Number(r.stop_hours),
+    pullback: (r.flags ?? '').includes(PULLBACK_FLAG),
   })).map((c) => ({ ...c, tps: c.tps.map((p, _i, a) => ({ price: p, weight: 1 / a.length })) }));
 }
 
@@ -363,7 +364,7 @@ function cmdSim() {
   }
   fs.writeFileSync(path.join(DATA, 'report.md'), out.join('\n'));
   writeCsv(path.join(DATA, 'results.csv'), ['id', 'market', 'status', 'mode', 'fill', 'R', 'net', 'reason', 'hold_days'], perCall);
-  fs.writeFileSync(path.join(DATA, 'summary.txt'), renderSummary(usable, perCall, excluded));
+  fs.writeFileSync(path.join(DATA, 'summary.txt'), renderSummary(usable, perCall, excluded, web.runs.A?.stats));
   fs.writeFileSync(path.join(DATA, 'results.json'), JSON.stringify(buildWebSnapshot(calls, usable, web), null, 1));
   console.log(`\n보고서: ${path.join(DATA, 'report.md')}`);
 }
@@ -446,10 +447,11 @@ function isoWeek(d) {
 }
 
 // 텔레그램으로 보낼 짧은 성적표 (A안 기준)
-function renderSummary(usable, perCall, excluded) {
+function renderSummary(usable, perCall, excluded, sA = null) {
   const byId = new Map(usable.map((c) => [c.id, c]));
   const filled = perCall.filter((r) => r.status === 'FILLED');
-  const s = stats(
+  // 보고서·웹 성적표와 같은 통계를 쓴다(예전엔 청산 순서를 장부 순서로 가정해 MDD 가 달랐다: -25.6% vs -29.5%)
+  const s = sA ?? stats(
     filled.map((r, i) => ({ status: 'FILLED', R: Number(r.R), tFill: i, tExit: i + 0.5, holdDays: Number(r.hold_days) || 0, lastReason: r.reason, incomplete: false })),
     CRITERIA,
   );
