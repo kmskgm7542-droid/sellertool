@@ -4,7 +4,8 @@
   2) '정보 알림 채널'에 새 알림이 왔으면 유튜브 게시판도 받기(yt_posts.py, 창 없이)
   3) 새 글이 있으면 장부 갱신(run.mjs parse … --tg / parse yt_result.json → merge)
   → 이어서 watch.mjs 가 새 콜을 '콜' 항목으로 올리고(📌 추적 시작) 매수·손절·목표 도달을 알린다.
-  다른 예약 실행과 겹치는 시간(18:05~18:50 업데이트·방송 자막, 14:35~17:00 방송 대기, 21:20~22:50 일일·주간)은 건너뛴다.
+  다른 예약 실행과 겹치는 시간(18:05~18:50 업데이트·방송 자막, 21:20~22:50 일일·주간)은 건너뛴다.
+  방송 대기(평일 14:35~17:00)에는 텔레그램 글·장부는 계속 받고 브라우저를 쓰는 일(사진 업로드·유튜브 게시판)만 대기 뒤로 미룬다.
   data/ 는 PC 에만 있다(콜 원문 레포에 안 올림).
 """
 import json
@@ -30,11 +31,16 @@ def busy(now):
     wd = now.weekday() < 5
     if 18 * 60 + 5 <= hm <= 18 * 60 + 50:  # 18:10 자동 업데이트(코드 교체)·18:30 방송 자막
         return True
-    if wd and 14 * 60 + 35 <= hm <= 17 * 60:  # 방송 대기(텔레그램 봇·브라우저)
-        return True
     if 21 * 60 + 20 <= hm <= 22 * 60 + 50:  # 21:30 일일·일요일 22:00 주간
         return True
     return False
+
+
+def browser_busy(now):
+    """방송 대기(평일 14:35~17:00, live_run 이 봇·브라우저를 씀) — 이때는 브라우저를 쓰는 일(사진 업로드·유튜브 게시판)만 미룬다.
+    텔레그램 글 받기와 장부 반영은 계속한다(12/28 16:16 글이 17:10 에야 잡힌 지연 — 대표 승인 12/29)."""
+    hm = now.hour * 60 + now.minute
+    return now.weekday() < 5 and 14 * 60 + 35 <= hm <= 17 * 60
 
 
 def log(s):
@@ -113,10 +119,18 @@ def main():
         new = {ch: n - before.get(ch, 0) for ch, n in after.items() if n > before.get(ch, 0)}
         if rc != 0:
             log(f"텔레그램 수집 실패: {msg}")
-        photos_hourly(st, now)
-        if not new:
+        hold = browser_busy(now)
+        if not hold:
+            photos_hourly(st, now)
+        # 방송 대기 중에 온 '정보 알림'(유튜브 게시판 새 글)은 표시해 두었다가 대기가 끝난 첫 실행에서 받는다
+        yt_due = any("정보" in ch for ch in new) or bool(st.get("yt_pending"))
+        if yt_due and hold and not st.get("yt_pending"):
+            st["yt_pending"] = True
+            STATE.write_text(json.dumps(st), "utf-8")
+        if not new and not (yt_due and not hold):
             return
-        log("텔레그램 새 글: " + ", ".join(f"{ch} {n}건" for ch, n in new.items()))
+        if new:
+            log("텔레그램 새 글: " + ", ".join(f"{ch} {n}건" for ch, n in new.items()))
         nd = node()
         if not nd:
             log("Node.js 없음 — 장부 갱신은 21:30 일일 실행에서")
@@ -124,7 +138,9 @@ def main():
         steps = []
         if any(ch and "사생팬" not in ch and "정보" not in ch for ch in new):
             steps.append([nd, "run.mjs", "parse", "data/result.json", "--tg"])
-        if any("정보" in ch for ch in new):  # 유튜브 게시판 새 글 알림 → 게시판 받기(창 없이)
+        if yt_due and not hold:  # 유튜브 게시판 새 글 알림 → 게시판 받기(창 없이)
+            st["yt_pending"] = False
+            STATE.write_text(json.dumps(st), "utf-8")
             env = dict(os.environ, CV_HEADLESS="1")
             rc, msg = run([sys.executable, "-u", "yt_posts.py"], 600, env)
             log(f"유튜브 게시판: {msg}" if rc == 0 else f"유튜브 게시판 실패(21:30 일일 실행에서 다시): {msg}")
